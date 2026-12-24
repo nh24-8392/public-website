@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Changes in the seasonal cycle of precipitation at DoW installations that follow the long-term nonstationary trend, each with a dynamical interpretation: going beyond statistics of local change, every local change is explained by shifts in the large-scale dynamics and their interactions, read from Koopman modes of Indo-Pacific sea surface temperature. The installations include the station networks of the demonstration in the southwestern United States, the tropical western Pacific and Greenland, and other Air Force, Space Force and joint bases in the United States and overseas.">
+
+<title>Long-term changes in the seasonal cycle of precipitation – A computational toolkit for data-driven analysis and modeling of complex spatiotemporal dynamics using operator-theoretic techniques: Applications to natural hazards</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a82d23667398c3110ce3e1be5e6c2e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="precipitation-seasonal-cycle/regimes.css?v=e050ff14">
+<style>
+/* Jump buttons under the title: one line wherever the wide column allows it, wrapping only on small screens. */
+.pr-jump-wrap { container-type: inline-size; margin-bottom: 1.5rem; }
+.pr-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+@container (min-width: 732px) {
+  .pr-jump { flex-wrap: nowrap; gap: 0; }
+  .pr-jump .btn { flex: 0 0 auto; white-space: nowrap; font-size: clamp(0.65rem, 1.49cqw, 0.83rem); padding: 0.25em 0.6em; }
+  .pr-jump .btn + .btn { margin-left: 0.5em; }
+}
+</style>
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xxl " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">A computational toolkit for data-driven analysis <br>and modeling of complex spatiotemporal dynamics <br>using operator-theoretic techniques: <br>Applications to natural hazards</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-our-predictions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Our predictions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-our-predictions">    
+        <li>
+    <a class="dropdown-item" href="../forecast/enso.html">
+ <span class="dropdown-text">ENSO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../forecast/greenland.html">
+ <span class="dropdown-text">Air Force station in Greenland</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../forecast/mjo.html">
+ <span class="dropdown-text">MJO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../forecast/archive.html">
+ <span class="dropdown-text">Archive Forecast</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-our-analysis-of-dow-hazards" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Our analysis of DoW hazards</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-our-analysis-of-dow-hazards">    
+        <li>
+    <a class="dropdown-item" href="../demonstration/precipitation-seasonal-cycle.html">
+ <span class="dropdown-text">Long-term changes in the seasonal cycle of precipitation</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-blog" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Blog</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-blog">    
+        <li>
+    <a class="dropdown-item" href="../blog/index.html">
+ <span class="dropdown-text">All posts</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../blog/posts/2026-12-precipitation-seasonal-cycle/index.html">
+ <span class="dropdown-text">New on the website: long-term changes in the seasonal cycle of precipitation at DoW installations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../blog/posts/2026-12-dow-innovation-workshop/index.html">
+ <span class="dropdown-text">Our toolkit at the SERDP and ESTCP DoW Applied Innovation Workshop</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../blog/posts/2026-11-second-quantization/index.html">
+ <span class="dropdown-text">Second quantization for classical nonlinear dynamics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../blog/posts/vsa-kuramoto-sivashinsky/index.html">
+ <span class="dropdown-text">Vector-valued spectral analysis of the Kuramoto–Sivashinsky model</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methodology" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methodology</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methodology">    
+        <li>
+    <a class="dropdown-item" href="../methodology/index.html">
+ <span class="dropdown-text">Overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../methodology/koopman.html">
+ <span class="dropdown-text">Koopman operator theory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../methodology/data-driven-methods.html">
+ <span class="dropdown-text">Data-driven methods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../methodology/kaf.html">
+ <span class="dropdown-text">Kernel analog forecasting (KAF)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../methodology/qmda.html">
+ <span class="dropdown-text">Quantum mechanical data assimilation (QMDA)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-documentation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Documentation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-documentation">    
+        <li class="dropdown-header">Introduction</li>
+        <li>
+    <a class="dropdown-item" href="../documentation/index.html">
+ <span class="dropdown-text">Overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../documentation/getting-started.html">
+ <span class="dropdown-text">Using Python</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../documentation/experiments.html">
+ <span class="dropdown-text">Experiments</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">The code</li>
+        <li>
+    <a class="dropdown-item" href="../documentation/code-structure.html">
+ <span class="dropdown-text">Code structure</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../documentation/blocks/index.html">
+ <span class="dropdown-text">Calculation blocks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../documentation/pseudo-code.html">
+ <span class="dropdown-text">Pseudo-code</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Reference</li>
+        <li>
+    <a class="dropdown-item" href="../documentation/hyperparameters.html">
+ <span class="dropdown-text">Choosing hyperparameters</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../documentation/options.html">
+ <span class="dropdown-text">All options</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-demonstration" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Demonstration</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-demonstration">    
+        <li class="dropdown-header">Application and settings overview</li>
+        <li>
+    <a class="dropdown-item" href="../demonstration/index.html">
+ <span class="dropdown-text">The problem</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/weather-hazards.html">
+ <span class="dropdown-text">Hours to days: weather hazards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/s2s.html">
+ <span class="dropdown-text">Weeks to months: subseasonal to seasonal</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/forecast-targets.html">
+ <span class="dropdown-text">Forecast targets</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Model data</li>
+        <li>
+    <a class="dropdown-item" href="../demonstration/era5-daily.html">
+ <span class="dropdown-text">ERA5 daily</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/era5-monthly.html">
+ <span class="dropdown-text">ERA5 monthly</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Stations</li>
+        <li>
+    <a class="dropdown-item" href="../demonstration/stations.html">
+ <span class="dropdown-text">Overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/stations/southwest.html">
+ <span class="dropdown-text">Southwestern United States</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/stations/western-pacific.html">
+ <span class="dropdown-text">Tropical western Pacific</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/stations/pituffik.html">
+ <span class="dropdown-text">Greenland (Pituffik)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../demonstration/stations/experiment.html">
+ <span class="dropdown-text">Experiment design</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../funding.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://serdp-estcp.mil"> 
+<span class="menu-text">ESTCP</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ESTCP-WEBSITE/website"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../demonstration/precipitation-seasonal-cycle.html">Our analysis of DoW hazards</a></li><li class="breadcrumb-item"><a href="../demonstration/precipitation-seasonal-cycle.html">Long-term changes in the seasonal cycle of precipitation</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Our analysis of DoW hazards</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../demonstration/precipitation-seasonal-cycle.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Long-term changes in the seasonal cycle of precipitation</span></a>
+  </div>
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active pr-toc-left">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li><a href="#southwestern-united-states-and-northern-mexico" id="toc-southwestern-united-states-and-northern-mexico" class="nav-link active" data-scroll-target="#southwestern-united-states-and-northern-mexico">Southwestern United States and northern Mexico</a></li>
+<li><a href="#tropical-western-pacific" id="toc-tropical-western-pacific" class="nav-link" data-scroll-target="#tropical-western-pacific">Tropical western Pacific</a></li>
+<li><a href="#greenland" id="toc-greenland" class="nav-link" data-scroll-target="#greenland">Greenland</a></li>
+<li><a href="#other-installations-in-the-united-states" id="toc-other-installations-in-the-united-states" class="nav-link" data-scroll-target="#other-installations-in-the-united-states">Other installations in the United States</a></li>
+<li><a href="#other-installations-overseas" id="toc-other-installations-overseas" class="nav-link" data-scroll-target="#other-installations-overseas">Other installations overseas</a></li>
+<li><a href="#map-of-the-installations" id="toc-map-of-the-installations" class="nav-link" data-scroll-target="#map-of-the-installations">Map of the installations</a></li>
+<li><a href="#about-these-results" id="toc-about-these-results" class="nav-link" data-scroll-target="#about-these-results">About these results</a></li>
+<li><a href="#how-the-modes-change-the-seasonal-cycle" id="toc-how-the-modes-change-the-seasonal-cycle" class="nav-link" data-scroll-target="#how-the-modes-change-the-seasonal-cycle">How the modes change the seasonal cycle</a></li>
+<li><a href="#data-and-method" id="toc-data-and-method" class="nav-link" data-scroll-target="#data-and-method">Data and method</a>
+<ul>
+<li><a href="#why-two-single-years" id="toc-why-two-single-years" class="nav-link" data-scroll-target="#why-two-single-years">Why two single years</a></li>
+</ul></li>
+<li><a href="#installations-examined" id="toc-installations-examined" class="nav-link" data-scroll-target="#installations-examined">Installations examined</a>
+<ul>
+<li><a href="#how-the-installations-were-chosen" id="toc-how-the-installations-were-chosen" class="nav-link" data-scroll-target="#how-the-installations-were-chosen">How the installations were chosen</a></li>
+</ul></li>
+<li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
+</ul>
+</nav>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../demonstration/precipitation-seasonal-cycle.html">Our analysis of DoW hazards</a></li><li class="breadcrumb-item"><a href="../demonstration/precipitation-seasonal-cycle.html">Long-term changes in the seasonal cycle of precipitation</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Long-term changes in the seasonal cycle of precipitation</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+<p class="pr-intro mt-3 mt-lg-2">The figures below show how the seasonal cycle of precipitation at 29 DoW installations changed from 1957 to 2019 with the long-term nonstationary trend, each with a dynamical interpretation read from Koopman modes of Indo-Pacific sea surface temperature.</p>
+<div class="column-page-right pr-jump-wrap">
+<nav class="pr-jump" aria-label="Explanations below the figures">
+<a href="#about-these-results" class="btn btn-outline-primary btn-sm">About these results <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
+<a href="#how-the-modes-change-the-seasonal-cycle" class="btn btn-outline-primary btn-sm">How the modes change the seasonal cycle <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
+<a href="#data-and-method" class="btn btn-outline-primary btn-sm">Data and method <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
+<a href="#installations-examined" class="btn btn-outline-primary btn-sm">Installations examined <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
+<a href="#limits" class="btn btn-outline-primary btn-sm">Limits <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
+</nav>
+</div>
+
+<div id="selected-installations"></div>
+<section id="southwestern-united-states-and-northern-mexico" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="southwestern-united-states-and-northern-mexico">Southwestern United States and northern Mexico</h2>
+<div class="column-page-right">
+<div class="pr-browser" data-mode="featured" data-base="precipitation-seasonal-cycle/" data-group="sw" data-tabs="1" data-title="12 installations" data-level="4">
+<div class="pr-fallback">
+<h4>1. Vandenberg Space Force Base, California</h4>
+<p><em>Wetter in mid-winter, drier in autumn and spring.</em> 34.5°N, 120.5°W · <a href="precipitation-seasonal-cycle/fig/kvbg-vandenberg-space-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> The rain stays a winter rain, but it is concentrated in fewer months. January rises from 2.18 to 2.92 mm/day (+34%), February from 2.36 to 2.86 and December from 1.79 to 2.16, while October falls from 0.51 to 0.38 and April from 0.96 to 0.85 mm/day. The annual total rises by 12% (0.94 to 1.05 mm/day). Summers stay dry and the class stays Mediterranean (Csb).</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.11 mm/day in every month; the trend × annual-cycle modes add 0.4–0.6 mm/day in January and February and remove about 0.25 mm/day in April and October. In January and February the onshore westerlies off California strengthen by 0.4 m/s (mean 1.2 m/s) and rain over coastal California increases by 0.35 of 2.26 mm/day. In October and November sea-level pressure rises by 3.0 hPa over the Gulf of Alaska and by 1.9 hPa over the north-east Pacific, a ridge that keeps the first storms of the season to the north (−0.14 of 1.06 mm/day). In April and May the rain decreases by 0.17 of 0.93 mm/day.</p>
+<h4>2. Edwards Air Force Base, California</h4>
+<p><em>The same winter pattern in the Mojave Desert, with no change in the total.</em> 35.0°N, 118.0°W · <a href="precipitation-seasonal-cycle/fig/kedw-edwards-air-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> The annual total is unchanged (0.39 and 0.40 mm/day). As on the coast, January and February gain (0.90 to 1.06 and 0.94 to 1.09 mm/day) and October and November lose (0.25 to 0.12 and 0.49 to 0.38 mm/day). July and August gain a trace of monsoon rain (0.05 to 0.12 mm/day). The class changes from cold desert (BWk) to hot desert (BWh) because the cell is 2.2 K warmer, not because of rain. Nellis Air Force Base shows the same pattern (+4%), and Palmdale no change.</p>
+<p><strong>Dynamical origin.</strong> All of the change comes from the trend × annual-cycle modes; the trend mode adds only 0.01 mm/day. The pattern is the one described for Vandenberg: more rain from the mid-winter storms and a later start of the wet season under higher pressure over the north-east Pacific in autumn.</p>
+<h4>3. Naval Air Facility El Centro, California</h4>
+<p><em>A little more winter rain, less in autumn.</em> 33.0°N, 115.5°W · <a href="precipitation-seasonal-cycle/fig/knjk-naval-air-facility-el-centro.webp">Figure</a></p>
+<p><strong>What changed.</strong> Very little rain falls here: 0.19 mm/day in 1957 and 0.22 in 2019 (about 70 and 80 mm a year). January and February gain (0.28 to 0.41 and 0.23 to 0.37 mm/day), October and November lose half (0.20 to 0.11 and 0.24 to 0.12 mm/day), and August gains slightly (0.32 to 0.40 mm/day). The wettest month moves from August to January. The class stays hot desert (BWh).</p>
+<p><strong>Dynamical origin.</strong> The Imperial Valley lies between two regimes. The winter change is the Californian one: more mid-winter rain and a later start of the wet season. The summer gain of the North American monsoon, which is large at Yuma, 100 km to the east, is small here.</p>
+<h4>4. Marine Corps Air Station Yuma, Arizona</h4>
+<p><em>More monsoon rain: the annual total rises by 30%.</em> 32.5°N, 114.5°W · <a href="precipitation-seasonal-cycle/fig/knyl-marine-corps-air-station-yuma.webp">Figure</a></p>
+<p><strong>What changed.</strong> July to September rain rises by two thirds: August from 0.28 to 0.50, September from 0.27 to 0.43 and July from 0.16 to 0.26 mm/day. January and February also gain (0.32 to 0.47 mm/day in January), and November loses (0.29 to 0.18 mm/day). The April–September share of the annual total rises from 33% to 42%, and the wettest month moves from December to August. The amounts are small: 0.21 and 0.27 mm/day in the annual mean. Yuma Proving Ground (+25%) and Mexicali (+28%) change in the same way.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.06 mm/day in every month and the trend × annual-cycle modes add up to 0.17 mm/day in August. The gain belongs to the western side of the North American monsoon: in July–September rain increases by 0.61 of 3.06 mm/day over north-west Mexico and by 0.11 of 1.09 mm/day over Arizona, next to a Gulf of California that is 1.0 K warmer.</p>
+<h4>5. Luke Air Force Base, Arizona</h4>
+<p><em>Summer becomes the main rainy season.</em> 33.5°N, 112.5°W · <a href="precipitation-seasonal-cycle/fig/kluf-luke-air-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> In 1957 the wettest months are in winter (0.89 mm/day in January, 0.88 in December) and the monsoon peak is lower (0.85 mm/day in August). In 2019 August is the wettest month (1.14 mm/day), July has doubled (0.41 to 0.86 mm/day) and June is no longer dry (0 to 0.24 mm/day). October to December lose 0.1–0.2 mm/day and April falls from 0.40 to 0.24 mm/day. The April–September share rises from 36% to 43% and the annual total by 10%. At Gila Bend the share rises from 42% to 50%; Phoenix shows the same change with a smaller total gain (+4%).</p>
+<p><strong>Dynamical origin.</strong> The trend × annual-cycle modes add 0.2–0.4 mm/day from June to August and remove about 0.2 mm/day from October to December and in April and May. The summer gain is the western monsoon gain described for Yuma. The autumn loss is shared with California, under higher pressure over the north-east Pacific in October and November.</p>
+<h4>6. Davis–Monthan Air Force Base, Arizona</h4>
+<p><em>More monsoon rain, less winter and spring rain.</em> 32.0°N, 111.0°W · <a href="precipitation-seasonal-cycle/fig/kdma-davismonthan-air-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> June to September gain 0.14–0.21 mm/day (August 1.51 to 1.65, June 0.25 to 0.46 mm/day). November and December lose about 0.3 mm/day (0.73 to 0.42 and 1.03 to 0.76), and March and April about 0.2 mm/day. The annual total hardly changes (0.73 to 0.71 mm/day), but the April–September share rises from 48% to 56%: the warm half of the year becomes the wetter half. The class changes from hot steppe (BSh) to hot desert (BWh).</p>
+<p><strong>Dynamical origin.</strong> The trend mode contributes −0.03 mm/day; the change comes from the trend × annual-cycle modes (+0.2 mm/day from June to September, −0.2 to −0.3 mm/day in November, December, March and April). Tucson lies between the western monsoon gain (rain over Arizona +0.11 of 1.09 mm/day in July–September) and the loss further east: over New Mexico the same months lose 0.39 of 1.92 mm/day.</p>
+<p><strong>Keep in mind.</strong> The NLSA reconstruction shows the same pattern at about half the size.</p>
+<h4>7. Hermosillo, Sonora, Mexico</h4>
+<p><em>Monsoon rain rises by two thirds; the annual total by 42%.</em> 29.0°N, 111.0°W · <a href="precipitation-seasonal-cycle/fig/mmho-hermosillo-international-airport.webp">Figure</a></p>
+<p><strong>What changed.</strong> The largest changes of the southwestern network are at its Mexican stations on the Gulf of California. At Hermosillo July rises from 0.91 to 1.51, August from 1.43 to 2.27 and September from 1.02 to 1.82 mm/day; October doubles (0.38 to 0.78 mm/day) and December loses a third (0.65 to 0.44 mm/day). The April–September share rises from 59% to 69%. The annual total rises by 62% at Guaymas (September 0.62 to 1.85 mm/day), by 51% at Los Mochis and by 35% at Ciudad Obregón; Loreto, across the Gulf, follows. The class stays hot desert (BWh).</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.22 mm/day in every month and the trend × annual-cycle modes add 0.4–0.65 mm/day from July to September and remove 0.1–0.4 mm/day from November to May. In July–September rain over north-west Mexico increases by 0.61 of 3.06 mm/day (+20%). The Gulf of California is 1.0 K warmer and the Pacific off Baja California 0.9 K warmer. The rainy season also lasts longer into September and October.</p>
+<p><strong>Keep in mind.</strong> There are no U.S. installations in Mexico. These airports belong to the station network for regional context; the monsoon rain that reaches Arizona comes through this region.</p>
+<h4>8. Loreto, Baja California Sur, Mexico</h4>
+<p><em>September rain more than triples; the annual total rises by 83%.</em> 26.0°N, 111.5°W · <a href="precipitation-seasonal-cycle/fig/mmlt-loreto-international-airport.webp">Figure</a></p>
+<p><strong>What changed.</strong> The largest change of the southwestern network. August rises from 0.89 to 1.93 mm/day, September from 0.80 to 2.61 and October from 0.39 to 1.48 mm/day, so the wettest month moves from August to September and the rainy season lasts into October. December falls from 0.48 to 0.10 mm/day. The annual total rises by 83% (0.35 to 0.65 mm/day) and the April–September share from 52% to 69%. The class stays hot desert (BWh).</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.29 mm/day in every month; the trend × annual-cycle modes add 0.8 mm/day in August and October and 1.6 mm/day in September, remove 0.4–0.7 mm/day in November and December, and from January to July remove about as much as the trend mode adds, so these months change little. The change belongs to the strengthening of the monsoon around the Gulf of California described for Hermosillo: the Gulf is 1.0 K warmer, the Pacific off Baja California 0.9 K warmer, and July–September rain over north-west Mexico increases by 0.61 of 3.06 mm/day.</p>
+<p><strong>Keep in mind.</strong> NLSA gives the same change (r = 0.88) at 0.8 times the size. Much of the late-summer rain of southern Baja California comes with eastern Pacific tropical storms, which are part of the monthly totals. There are no U.S. installations in Mexico; Loreto belongs to the station network for regional context.</p>
+<h4>9. Kirtland Air Force Base, New Mexico</h4>
+<p><em>Less monsoon rain in July and August, more rain in autumn.</em> 35.0°N, 106.5°W · <a href="precipitation-seasonal-cycle/fig/kabq-kirtland-air-force-base-albuquerque-sunport.webp">Figure</a></p>
+<p><strong>What changed.</strong> East of the continental divide the monsoon changes in the opposite sense. July falls from 1.84 to 1.41 mm/day (−23%) and August from 2.08 to 1.44 mm/day (−31%). October and November gain (0.66 to 0.94 and 0.64 to 0.86 mm/day), and March and April lose about 0.2 mm/day. The annual total falls by 8% (0.98 to 0.89 mm/day) and the April–September share from 63% to 57%. The class stays cold steppe (BSk). Holloman Air Force Base, White Sands and Fort Bliss change little (−2% to −6%).</p>
+<p><strong>Dynamical origin.</strong> The trend mode removes 0.08 mm/day in every month; the trend × annual-cycle modes remove 0.3–0.5 mm/day in July and August and add about 0.3 mm/day in October and November. In July–September rain decreases by 0.39 of 1.92 mm/day over New Mexico and by 0.46 of 2.04 mm/day along the Colorado Front Range, while it increases over north-west Mexico. Over the southern Plains the southerly flow from the Gulf of Mexico weakens by 0.2 m/s (mean 2.1 m/s), and the 200 hPa height rises more over the West (73 m) than over the Plains (63 m).</p>
+<p><strong>Keep in mind.</strong> The NLSA reconstruction shows the same pattern at about half the size.</p>
+<h4>10. Fort Wingate, New Mexico</h4>
+<p><em>Monsoon rain falls by a third on the Colorado Plateau.</em> 35.5°N, 108.5°W · <a href="precipitation-seasonal-cycle/fig/fort-wingate-army-missile-launch-site.webp">Figure</a></p>
+<p><strong>What changed.</strong> Fort Wingate, east of Gallup, is where the Army launches target missiles into White Sands Missile Range for its air and missile defense tests. It lies on the Colorado Plateau, where the monsoon loses most. July falls from 2.24 to 1.56 mm/day, August from 2.68 to 1.71 (−36%) and September from 1.66 to 1.18 mm/day; January and February gain about 0.15 mm/day. July–September rain falls by 32%, the annual total by 17% (1.18 to 0.99 mm/day) and the April–September share from 63% to 54%, so the seasonal cycle flattens. At Window Rock and Farmington, north-west and north of it, the wettest month moves from August to January. The class stays humid continental; summers become hot (Dfb to Dfa) because the cell is 2.5 K warmer.</p>
+<p><strong>Dynamical origin.</strong> The trend mode removes 0.20 mm/day in every month; the trend × annual-cycle modes remove a further 0.3–0.7 mm/day from July to September and add 0.15–0.35 mm/day from October to February. In July–September rain over the plateau of north-east Arizona and north-west New Mexico decreases by 0.37 of 1.43 mm/day, while below the Mogollon Rim in central Arizona it increases by 0.26 of 1.00 mm/day: the hinge between the western gain and the eastern loss of the monsoon described for Kirtland runs across northern Arizona. The loss comes with a weaker southerly flow from the Gulf of Mexico over the southern Plains (−0.18 m/s on 2.0 m/s) and a larger rise of the 200 hPa height over the West (69 m) than over the Plains (61 m). Camp Navajo, the Arizona Army National Guard depot west of Flagstaff, lies on the other side of the hinge: there July rain rises from 0.96 to 1.69 mm/day.</p>
+<p><strong>Keep in mind.</strong> NLSA gives the same change (r = 0.87) at 0.65 times the size. The hinge is sharp: along 35°N, July–September rain rises by 17–30% between 114°W and 112°W, hardly changes between 111.5°W and 110.5°W and falls by 24–39% between 110°W and 106.5°W.</p>
+<h4>11. Cannon Air Force Base, New Mexico</h4>
+<p><em>The summer peak moves from August to September.</em> 34.5°N, 103.5°W · <a href="precipitation-seasonal-cycle/fig/kcvs-cannon-air-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> July and August lose about a fifth (1.64 to 1.25 and 1.76 to 1.44 mm/day), and October and November gain about a third (1.04 to 1.38 and 0.61 to 0.80 mm/day). September becomes the wettest month. The annual total falls by 5% (1.09 to 1.04 mm/day) and the April–September share from 68% to 63%. The class stays cold steppe (BSk).</p>
+<p><strong>Dynamical origin.</strong> The pattern is the same as at Kirtland: less rain on the eastern side of the monsoon in July and August (−0.18 of 1.66 mm/day over the southern High Plains in July–September) and more rain in autumn (+0.24 of 1.06 mm/day in October and November).</p>
+<h4>12. Lubbock, Texas</h4>
+<p><em>Summer rain down, autumn rain up, total unchanged.</em> 33.5°N, 102.0°W · <a href="precipitation-seasonal-cycle/fig/klbb-lubbock-preston-smith-international-airport.webp">Figure</a></p>
+<p><strong>What changed.</strong> July and August lose 0.2–0.4 mm/day (1.35 to 1.13 and 1.60 to 1.21 mm/day), and October and November gain almost 0.4 mm/day each (1.39 to 1.76 and 0.67 to 1.03 mm/day). The annual total is unchanged (1.25 and 1.24 mm/day); the April–September share falls from 67% to 60%. The class changes from humid subtropical (Cfa) to cold steppe (BSk) because the cell is 1.8 K warmer, which raises the amount of rain needed to stay out of the steppe class.</p>
+<p><strong>Dynamical origin.</strong> The trend mode contributes nothing; the trend × annual-cycle modes move rain from July and August to October and November, as at Cannon and Kirtland. Lubbock lies on the border between the steppe and the humid subtropical zone, so warming alone moves it across.</p>
+</div>
+</div>
+</div>
+<p>The 96 stations of the <a href="../demonstration/stations/southwest.html">southwestern network</a> lie in 68 grid cells. The annual total changes little at most of them (median +2%), but the seasons change in three coherent ways. On the California coast and in the Mojave Desert, mid-winter rain increases while autumn and spring rain decrease, so the wet season becomes shorter and more concentrated. In the lower Colorado valley and the Sonoran Desert, the summer monsoon strengthens and autumn rain decreases; the largest increases of the network are on the Gulf of California coast of Mexico (+35% to +83%). East of the continental divide, in New Mexico and west Texas, July and August rain decreases and autumn rain increases. The twelve sites above are seven of the eight anchor sites of the network and five more that show the monsoon changes: Yuma, Luke, Hermosillo and Loreto on the side that gains, and Fort Wingate, the Army's missile launch site near Gallup, which is not a station of the network but shows that the loss reaches onto the Colorado Plateau of north-east Arizona and north-west New Mexico. The eighth anchor site, San Nicolas Island, hardly changes (+2%), like San Clemente Island (+3%).</p>
+</section>
+<section id="tropical-western-pacific" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="tropical-western-pacific">Tropical western Pacific</h2>
+<div class="column-page-right">
+<div class="pr-browser" data-mode="featured" data-base="precipitation-seasonal-cycle/" data-group="wpac" data-tabs="1" data-title="5 installations" data-level="4">
+<div class="pr-fallback">
+<h4>13. Andersen Air Force Base, Guam</h4>
+<p><em>The rainy season becomes about half as wet again.</em> 13.5°N, 145.0°E · <a href="precipitation-seasonal-cycle/fig/pgua-andersen-air-force-base-guam.webp">Figure</a></p>
+<p><strong>What changed.</strong> From July to October the reconstructed rain rises by 48%: August from 8.3 to 12.7 mm/day, September from 8.0 to 13.2 and October from 7.4 to 10.4 mm/day. The dry season does not change (2.5 mm/day in January in both years) and December loses 1 mm/day. The annual total rises by 27% (4.9 to 6.2 mm/day), and the driest month now has enough rain for the class to change from tropical monsoon (Am) to tropical rainforest (Af). Rota changes in the same way (+24%).</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 1.35 mm/day in every month; the trend × annual-cycle modes add 3–4 mm/day in August and September and remove about 2 mm/day in December. In August–October rain increases by 2.3 of 8.1 mm/day over the Marianas. At 5–15°N the wind change is westerly (+0.4 m/s where the mean is a weak easterly), so the monsoon westerlies reach further east, over a sea that is 0.74 K warmer; the eastern equatorial Pacific warms by only 0.33 K. In December–February the trade winds strengthen by 0.5 m/s (mean 6.8 m/s) and rain decreases slightly.</p>
+<p><strong>Keep in mind.</strong> ERA5 does not resolve the island, so this is the rainfall of the surrounding ocean. Typhoon rain is part of the monthly totals.</p>
+<h4>14. Saipan and Tinian, Northern Mariana Islands</h4>
+<p><em>A wetter rainy season and a slightly drier dry season.</em> 15.0°N, 145.5°E · <a href="precipitation-seasonal-cycle/fig/pgsn-saipan-and-tinian.webp">Figure</a></p>
+<p><strong>What changed.</strong> August rises from 8.5 to 12.1 mm/day and September from 8.5 to 12.9 mm/day. December falls from 3.7 to 2.7 mm/day and April from 2.3 to 1.9 mm/day, so the contrast between the seasons grows. The annual total rises by 21% (4.6 to 5.5 mm/day) and the April–September share from 59% to 64%. The class stays tropical monsoon (Am).</p>
+<p><strong>Dynamical origin.</strong> The pattern is the same as at Guam, 200 km to the south: the trend mode adds 0.95 mm/day in every month and the trend × annual-cycle modes add up to 3.6 mm/day in September and remove up to 2.0 mm/day in December.</p>
+<p><strong>Keep in mind.</strong> ERA5 does not resolve the islands, so this is the rainfall of the surrounding ocean.</p>
+<h4>15. Wake Island</h4>
+<p><em>July and August wetter; the annual total rises by 10%.</em> 19.5°N, 166.5°E · <a href="precipitation-seasonal-cycle/fig/pwak-wake-island-airfield.webp">Figure</a></p>
+<p><strong>What changed.</strong> July rises from 3.4 to 4.5 mm/day and August from 4.9 to 6.1 mm/day; October and November lose 0.3–0.4 mm/day, so the rainy season peaks a month earlier (August, not September). March and April gain 0.3–0.4 mm/day. The annual total rises from 2.50 to 2.74 mm/day and the class stays tropical savanna (Aw).</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.24 mm/day in every month, and the trend × annual-cycle modes add about 1 mm/day in July and August. Rain around Wake increases by 0.9 of 4.5 mm/day in July–September over a sea that is 0.7 K warmer, although the pressure rises by 0.7 hPa and the trade winds strengthen slightly.</p>
+<p><strong>Keep in mind.</strong> ERA5 does not resolve the atoll, so this is the rainfall of the surrounding ocean.</p>
+<h4>16. Kwajalein Atoll, Marshall Islands</h4>
+<p><em>Wetter in almost every month.</em> 8.5°N, 167.5°E · <a href="precipitation-seasonal-cycle/fig/pkwa-bucholz-army-airfield-kwajalein-atoll.webp">Figure</a></p>
+<p><strong>What changed.</strong> The annual total rises by 23% (6.4 to 7.8 mm/day). The gain is largest from July to November (October 8.4 to 11.3 mm/day, September 7.6 to 10.5 mm/day) and, in relative terms, in the drier months (February 2.5 to 4.1 mm/day). Only April and May do not change. The class stays tropical rainforest (Af).</p>
+<p><strong>Dynamical origin.</strong> Here the trend mode carries the change: it adds 1.47 mm/day in every month, and the trend × annual-cycle modes move about 1.5 mm/day from April and May to September and October. In August–October the easterlies at 3–10°N weaken by 0.6 m/s (mean 2.6 m/s) and rain around the atoll increases by 1.7 of 7.8 mm/day over a sea that is 0.74 K warmer.</p>
+<p><strong>Keep in mind.</strong> ERA5 does not resolve the atoll, so this is the rainfall of the surrounding ocean.</p>
+<h4>17. Clark Air Base, Subic Bay and Basa Air Base, Philippines</h4>
+<p><em>Wetter in every month; the annual total rises by 30%.</em> 15.0°N, 120.5°E · <a href="precipitation-seasonal-cycle/fig/rplc-clark-air-base-subic-bay-and-basa-air-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> The south-west monsoon months gain most in amount (June 7.8 to 10.4, July 10.2 to 13.2 mm/day) and the dry season most in proportion (January 0.9 to 2.1, February 0.4 to 1.8 mm/day). The annual total rises from 4.8 to 6.3 mm/day, and the class changes from tropical savanna (Aw) to tropical monsoon (Am). All the Philippine stations of the network become wetter, from +11% at Davao to +49% at Guiuan; Manila gains 42%.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 1.44 mm/day in every month; the trend × annual-cycle modes add up to 1.7 mm/day in July and remove up to 1.2 mm/day in April. Rain over the Philippines increases by 3.1 of 8.7 mm/day in June–August and by 2.1 of 3.8 mm/day in December–February. The South China Sea and the Philippine Sea are 0.8 K warmer; the south-west monsoon wind itself hardly changes (+0.1 m/s on 2.6 m/s).</p>
+</div>
+</div>
+</div>
+<p>Rain increases at every station of the <a href="../demonstration/stations/western-pacific.html">tropical western Pacific network</a>: by 10% at Wake, by 21% to 27% in the Marianas, by 23% at Kwajalein, by about a third in Palau and at Kosrae, and by 11% to 49% in the Philippines. In the Marianas the gain falls in the rainy season, from August to October. At Kwajalein and in the Philippines it is spread over the year. The west Pacific warm pool warms more than the eastern equatorial Pacific (0.74 K against 0.33 K), and the monsoon westerlies reach further east.</p>
+</section>
+<section id="greenland" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="greenland">Greenland</h2>
+<div class="column-page-right">
+<div class="pr-browser" data-mode="featured" data-base="precipitation-seasonal-cycle/" data-group="greenland" data-tabs="1" data-title="1 installation" data-level="4">
+<div class="pr-fallback">
+<h4>18. Pituffik Space Base, Greenland</h4>
+<p><em>Summer precipitation rises by about 60%.</em> 76.5°N, 68.5°W · <a href="precipitation-seasonal-cycle/fig/bgtl-pituffik-space-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> July rises from 1.13 to 1.96 mm/day and August from 1.32 to 2.13 mm/day; the wettest month moves from September to August. January and February lose half (0.51 to 0.25 and 0.53 to 0.16 mm/day). The annual total rises by 28% (0.81 to 1.03 mm/day) and the April–September share from 60% to 68%. The cell is 3.2 K warmer; the class stays tundra (ET), 1.5° from the ice cap.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.22 mm/day in every month and the trend × annual-cycle modes add 0.6 mm/day in July and August and remove 0.5–0.6 mm/day in January and February. In June–August northern Baffin Bay is 2.9 K warmer at the surface, which in ERA5 reflects the retreat of the sea ice, and the air is 2.5 K warmer; precipitation around the base increases by 0.43 of 1.02 mm/day. In winter the sea-level pressure falls by 3.9 hPa.</p>
+<p><strong>Keep in mind.</strong> The NLSA reconstruction shows the summer increase (r = 0.72, 0.6 times the size) but not the winter decrease. ERA5 precipitation is weakly constrained by observations in the high Arctic.</p>
+</div>
+</div>
+</div>
+<p><a href="../demonstration/stations/pituffik.html">Pituffik Space Base</a> is the only site in Greenland. Little precipitation falls there, and the reconstruction gives a marked increase in summer.</p>
+</section>
+<section id="other-installations-in-the-united-states" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="other-installations-in-the-united-states">Other installations in the United States</h2>
+<div class="column-page-right">
+<div class="pr-browser" data-mode="featured" data-base="precipitation-seasonal-cycle/" data-group="us" data-tabs="1" data-title="8 installations" data-level="4">
+<div class="pr-fallback">
+<h4>19. Joint Base Pearl Harbor-Hickam, Oʻahu, Hawaii</h4>
+<p><em>Winter rain falls by more than half.</em> 21.5°N, 158.0°W · <a href="precipitation-seasonal-cycle/fig/phnl-joint-base-pearl-harbor-hickam-and-other-oahu-bases.webp">Figure</a></p>
+<p><strong>What changed.</strong> December to February rain falls by 58%: January from 3.10 to 1.08 mm/day, February from 2.87 to 1.15 and December from 2.89 to 1.46 mm/day. Summer rain is unchanged at about 1 mm/day, so the cycle becomes almost flat. The annual total falls by 35% (1.84 to 1.20 mm/day), the October–March share from 69% to 54%, and the class changes from tropical savanna (Aw) to hot steppe (BSh). The same cell holds Marine Corps Base Hawaii and Schofield Barracks. Haleakalā on Maui loses 44%, Barking Sands on Kauaʻi 24% and Pōhakuloa on Hawaiʻi Island 22%.</p>
+<p><strong>Dynamical origin.</strong> The trend mode removes 0.64 mm/day in every month and the trend × annual-cycle modes remove a further 1.4 mm/day in January. In December–February sea-level pressure rises by 1.8 hPa at 20–35°N and falls slightly at 40–55°N, and the trade winds over the islands strengthen by 1.0 m/s (mean 4.2 m/s). Rain around the islands decreases by 0.95 of 2.88 mm/day. This is the pattern expected when winter fronts and Kona lows reach the islands less often.</p>
+<p><strong>Keep in mind.</strong> ERA5 does not resolve the mountains of the islands, so this is close to the rainfall of the surrounding ocean. Windward slopes receive far more rain than the cell average.</p>
+<h4>20. Joint Base Elmendorf-Richardson, Alaska</h4>
+<p><em>Wetter in late summer and in early winter.</em> 61.5°N, 150.0°W · <a href="precipitation-seasonal-cycle/fig/paed-joint-base-elmendorf-richardson.webp">Figure</a></p>
+<p><strong>What changed.</strong> August rises from 3.2 to 4.3 mm/day and September from 3.4 to 4.3 mm/day; December and January gain about 0.65 mm/day (1.67 to 2.31 and 1.56 to 2.24 mm/day). March to June lose 0.1–0.2 mm/day. The annual total rises by 14% (2.11 to 2.40 mm/day). The class changes from subarctic (Dfc) to humid continental (Dfb) because the cell is 3.1 K warmer. Eielson Air Force Base changes less (+7%, with more rain from July to September and less in May and June). The Point Barrow radar site gains 34%, most of it from September to November.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.29 mm/day in every month and the trend × annual-cycle modes add 0.7–0.8 mm/day in August and September. In December–February sea-level pressure falls by 3.2 hPa over the Bering Sea and the Aleutians, and the flow into south-central Alaska turns southerly (+1.1 m/s); rain there increases by 1.4 of 4.2 mm/day in December and January. In August and September the Gulf of Alaska is 1.1 K warmer.</p>
+<p><strong>Keep in mind.</strong> The NLSA reconstruction shows the same pattern at about half the size.</p>
+<h4>21. Joint Base Lewis-McChord, Washington</h4>
+<p><em>Drier winters and drier summers.</em> 47.0°N, 122.5°W · <a href="precipitation-seasonal-cycle/fig/ktcm-joint-base-lewis-mcchord.webp">Figure</a></p>
+<p><strong>What changed.</strong> January falls from 7.1 to 5.5 mm/day (−22%) and December from 7.5 to 6.4 mm/day. The dry season becomes drier as well: July falls from 1.25 to 0.72 and August from 1.19 to 0.52 mm/day. Spring does not change. The annual total falls by 13% (4.24 to 3.69 mm/day) and the class stays Mediterranean (Csb). Naval Base Kitsap (−15%), Whidbey Island (−12%) and Fairchild Air Force Base (−14%) change in the same way.</p>
+<p><strong>Dynamical origin.</strong> The trend mode removes 0.55 mm/day in every month. In December–February sea-level pressure rises by 0.7 hPa off the coast at 40–50°N and the onshore westerlies weaken by 0.5 m/s (mean 2.4 m/s); rain over western Washington decreases by 1.5 of 7.2 mm/day. In June–August it decreases by 0.3 of 1.4 mm/day.</p>
+<h4>22. Tonopah Test Range, Nevada</h4>
+<p><em>Spring and early summer rain falls by almost half.</em> 38.0°N, 117.0°W · <a href="precipitation-seasonal-cycle/fig/ktnx-tonopah-test-range.webp">Figure</a></p>
+<p><strong>What changed.</strong> April falls from 0.87 to 0.59 mm/day, May from 0.65 to 0.31 and June from 0.47 to 0.16 mm/day. January and February do not change, and November loses a third (0.66 to 0.43 mm/day). The annual total falls by 22% (0.63 to 0.49 mm/day), the April–September share from 40% to 31%, and the class changes from cold steppe (BSk) to cold desert (BWk). At Naval Air Station Fallon the April–September share falls from 45% to 29%; Hill Air Force Base (−8%) and Dugway Proving Ground (−10%) lose rain in the same months.</p>
+<p><strong>Dynamical origin.</strong> The trend mode removes 0.14 mm/day in every month and the trend × annual-cycle modes remove about 0.2 mm/day from April to June. In these months rain over the Great Basin decreases by 0.32 of 1.16 mm/day, the 200 hPa height rises by 81 m and the air near the surface is 3.1 K warmer: a stronger ridge in spring.</p>
+<h4>23. Peterson and Schriever Space Force Bases, Colorado</h4>
+<p><em>Summer rain falls by a quarter.</em> 39.0°N, 104.5°W · <a href="precipitation-seasonal-cycle/fig/kcos-peterson-and-schriever-space-force-bases.webp">Figure</a></p>
+<p><strong>What changed.</strong> July falls from 2.29 to 1.81 mm/day, August from 2.16 to 1.57 and September from 1.52 to 1.09 mm/day. February and March gain (0.49 to 0.78 mm/day in February). The annual total falls by 13% (1.43 to 1.25 mm/day) and the April–September share from 74% to 69%. The class stays humid continental (Dfb). The U.S. Air Force Academy (−14%), Fort Carson (−13%), F. E. Warren Air Force Base (−12%) and Buckley Space Force Base (−9%) change in the same way.</p>
+<p><strong>Dynamical origin.</strong> The trend mode removes 0.18 mm/day in every month and the trend × annual-cycle modes remove 0.3–0.4 mm/day in July and August. This is the northern end of the decrease on the eastern side of the North American monsoon: in July–September rain along the Front Range decreases by 0.46 of 2.04 mm/day.</p>
+<h4>24. Scott Air Force Base, Illinois</h4>
+<p><em>Wetter in every month; the annual total rises by 30%.</em> 38.5°N, 90.0°W · <a href="precipitation-seasonal-cycle/fig/kblv-scott-air-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> Every month gains, from 0.3 mm/day in December to 1.2 mm/day in May and June (May 3.3 to 4.4, June 2.7 to 3.9 mm/day). The annual total rises from 2.57 to 3.34 mm/day. The shape of the cycle changes little. The class changes from humid continental (Dfa) to humid subtropical (Cfa) because winters are warmer. Fort Leonard Wood (+26%), Little Rock Air Force Base (+28%) and Whiteman Air Force Base (+17%) change in the same way.</p>
+<p><strong>Dynamical origin.</strong> Here the trend mode carries almost all of the change: +0.77 mm/day in every month. From May to July rain over the central Mississippi valley increases by 0.79 of 3.03 mm/day and sea-level pressure over the central Plains falls by 0.8 hPa; the southerly flow from the Gulf of Mexico does not strengthen. The NLSA reconstruction gives the same change at the same size.</p>
+<h4>25. Keesler Air Force Base, Mississippi</h4>
+<p><em>Summer becomes the wettest season on the Gulf coast.</em> 30.5°N, 89.0°W · <a href="precipitation-seasonal-cycle/fig/kbix-keesler-air-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> In 1957 the reconstructed cycle has two maxima, in March (4.5 mm/day) and in August (4.6 mm/day). In 2019 the summer maximum dominates: June doubles (2.8 to 5.6 mm/day), July rises from 4.1 to 6.7 and May from 2.6 to 4.1 mm/day, while January to March lose 0.1–0.5 mm/day. The annual total rises by 20% (3.6 to 4.4 mm/day) and the April–September share from 49% to 58%. At Naval Air Station Joint Reserve Base New Orleans the wettest month moves from March to July (+22%); Eglin Air Force Base and Hurlburt Field (+20%) and Pensacola (+19%) change in the same way.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.73 mm/day in every month and the trend × annual-cycle modes add about 2 mm/day in June and July and remove about 1 mm/day from January to March. In June–August rain along the coast increases by 1.5 of 3.3 mm/day; the Gulf of Mexico is 0.76 K warmer, sea-level pressure falls by 0.6 hPa and the onshore southerly flow strengthens by 0.3 m/s (mean 1.3 m/s).</p>
+<h4>26. Patrick Space Force Base, Florida</h4>
+<p><em>The summer wet season strengthens.</em> 28.0°N, 80.5°W · <a href="precipitation-seasonal-cycle/fig/kcof-patrick-space-force-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> July rises from 3.3 to 5.2 mm/day and August from 3.5 to 5.9 mm/day; April to June gain about 1 mm/day each, so the wet season also starts earlier. February falls from 2.4 to 1.8 mm/day. The annual total rises by 29% (2.5 to 3.2 mm/day) and the April–September share from 58% to 67%. The class becomes tropical savanna (Aw) because the coldest month is now warmer than 18 °C. MacDill Air Force Base gains 21% and Homestead Air Reserve Base 12%.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 0.73 mm/day in every month and the trend × annual-cycle modes add 1.1–1.6 mm/day in July and August. In July–September rain over the peninsula increases by 1.3 of 4.4 mm/day, the Atlantic east of Florida is 0.73 K warmer and the sea-level pressure of the subtropical high falls by 0.5 hPa.</p>
+<p><strong>Keep in mind.</strong> At Cape Canaveral, in the next cell to the north, the two techniques agree less well (r = 0.55) and the gain is smaller (+13%).</p>
+</div>
+</div>
+</div>
+<p>Outside the station networks, the largest changes at installations in the United States are a loss of winter rain in Hawaii (−22% to −44%), drier winters and summers in the Pacific Northwest (−12% to −15%), less spring rain in the Great Basin, less summer rain along the Colorado Front Range (−9% to −14%), and more rain in the central Mississippi valley, on the Gulf coast and in Florida (+12% to +30%). In south-central Alaska, late summer and early winter become wetter.</p>
+</section>
+<section id="other-installations-overseas" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="other-installations-overseas">Other installations overseas</h2>
+<div class="column-page-right">
+<div class="pr-browser" data-mode="featured" data-base="precipitation-seasonal-cycle/" data-group="overseas" data-tabs="1" data-title="3 installations" data-level="4">
+<div class="pr-fallback">
+<h4>27. Kadena Air Base, Okinawa, Japan</h4>
+<p><em>The early-summer rains increase by almost half.</em> 26.5°N, 128.0°E · <a href="precipitation-seasonal-cycle/fig/rodn-kadena-air-base-and-marine-corps-air-station-futenma.webp">Figure</a></p>
+<p><strong>What changed.</strong> April rises from 4.2 to 6.5 mm/day, May from 5.3 to 8.4 and June from 5.7 to 7.4 mm/day, and the wettest month moves from June to May. September gains 1.9 mm/day. The annual total rises by 24% (4.4 to 5.5 mm/day). The class changes from humid subtropical (Cfa) to tropical rainforest (Af) because winters are warmer, not because of rain. Marine Corps Air Station Futenma is in the same cell.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 1.08 mm/day in every month and the trend × annual-cycle modes add 1–2 mm/day in April and May. In April–June rain around Okinawa increases by 1.7 of 5.5 mm/day over a sea that is 0.75 K warmer. This is the season of the Baiu front.</p>
+<p><strong>Keep in mind.</strong> The NLSA reconstruction gives a similar total gain but spreads it from March to October (r = 0.75). ERA5 does not resolve the island.</p>
+<h4>28. Morón Air Base and Naval Station Rota, Spain</h4>
+<p><em>Winter rain falls by more than 40%.</em> 37.0°N, 5.5°W · <a href="precipitation-seasonal-cycle/fig/lemo-moron-air-base.webp">Figure</a></p>
+<p><strong>What changed.</strong> At Morón January falls from 3.0 to 1.4 mm/day, February from 2.8 to 1.6 and December from 2.9 to 2.0 mm/day; May and June lose about 0.5 mm/day. Autumn does not change, and the wettest month moves from January to November. The annual total falls by 24% (1.69 to 1.29 mm/day); at Rota, in the next cell, by 26%. The class stays Mediterranean (Csa).</p>
+<p><strong>Dynamical origin.</strong> The trend mode removes 0.41 mm/day in every month and the trend × annual-cycle modes remove a further 0.75–1.25 mm/day in January and February. In December–February sea-level pressure rises by 4.8 hPa at 35–45°N over the eastern Atlantic and falls by 2.3 hPa at 55–65°N: the storm track lies further north. The westerlies off Iberia weaken by 0.9 m/s, which is their whole mean strength, and rain over south-west Spain decreases by 1.1 of 2.6 mm/day.</p>
+<h4>29. Naval Support Facility Diego Garcia</h4>
+<p><em>Wetter in every month, most in December and January.</em> 7.5°S, 72.5°E · <a href="precipitation-seasonal-cycle/fig/fjdg-naval-support-facility-diego-garcia.webp">Figure</a></p>
+<p><strong>What changed.</strong> January rises from 9.1 to 12.6 mm/day and December from 7.4 to 10.3 mm/day; the other months gain 0.4–1.9 mm/day. The annual total rises by 23% (6.0 to 7.4 mm/day). The shape of the cycle and the class (tropical rainforest, Af) do not change.</p>
+<p><strong>Dynamical origin.</strong> The trend mode adds 1.38 mm/day in every month and the trend × annual-cycle modes add 1.6–2.1 mm/day in December and January. In December–February the equatorial westerlies at 5–10°S double (+1.2 m/s on 1.2 m/s) and the sea around the atoll is 0.66 K warmer; rain there increases by 1.1 of 8.7 mm/day.</p>
+<p><strong>Keep in mind.</strong> ERA5 does not resolve the atoll, so this is the rainfall of the surrounding ocean.</p>
+</div>
+</div>
+</div>
+<p>Overseas, winter rain decreases in southern Spain (−24% to −26%) and in south-west Australia (−23% at HMAS Stirling), and rain increases on Okinawa (+24%), in Singapore (+43%) and on Diego Garcia (+23%). In the United Kingdom the totals rise by 21% to 29%, but at two of the three bases the two techniques do not agree on how the change is spread over the year. In Germany the totals rise by 10% to 14%, and in Japan outside Okinawa, in Korea and in Italy they change by 10% or less. The bases around the Persian Gulf receive almost no rain in either year, and ERA5 precipitation at Camp Lemonnier in Djibouti is doubtful; they are not discussed here.</p>
+</section>
+<section id="map-of-the-installations" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="map-of-the-installations">Map of the installations</h2>
+<p>The numbers on the map are the numbers of the installations above. Click a numbered circle to open that installation.</p>
+<div class="column-page-right">
+<div class="pr-browser" data-mode="featured" data-base="precipitation-seasonal-cycle/" data-map="only">
+<figure class="pr-figure"><img src="precipitation-seasonal-cycle/overview_installations.webp?v=335c2c3a" alt="Two maps of the reconstructed change of annual precipitation from 1957 to 2019 with the installations examined: the world, and North America. Numbered circles mark the installations discussed on the page." width="1440" height="1479"></figure>
+</div>
+</div>
+</section>
+<section id="about-these-results" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="about-these-results">About these results</h2>
+<p class="lead">How the rainy season changes at Air Force, Space Force and other DoW installations with the long-term nonstationary trend, and the circulation changes that come with it</p>
+<p>Changes in the seasonal cycle of precipitation at DoW installations that follow the long-term nonstationary trend, each with a dynamical interpretation: going beyond statistics of local change, every local change is explained by shifts in the large-scale dynamics and their interactions, read from Koopman modes of Indo-Pacific sea surface temperature. The installations include the station networks of the demonstration in the southwestern United States, the tropical western Pacific and Greenland, and other Air Force, Space Force and joint bases in the United States and overseas.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Changes due to the long-term trend only
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The changes shown on this page are due only to the long-term nonstationary trend and its impact on the seasonal cycle. Individual years can be different because of internal variability, such as ENSO or weather, and other factors, which will be addressed in the near future. We will also look at future projections and compare the results with models.</p>
+</div>
+</div>
+
+<p>The 29 installations above are examples out of the 331 installations examined, grouped by region, each comparing <strong>1957 with 2019</strong>. Use the arrows or the name buttons to move within a region, and click a figure to enlarge it. <a href="#how-the-installations-were-chosen">How the installations were chosen</a> and <a href="#data-and-method">how the changes are computed</a> are explained below. We have analysed the other installations of the 331 in the same way, station by station, with a dynamical interpretation of each change; these results are experimental at this point and are available upon request.</p>
+</section>
+<section id="how-the-modes-change-the-seasonal-cycle" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="how-the-modes-change-the-seasonal-cycle">How the modes change the seasonal cycle</h2>
+<p>The trend eigenfunction is highest in 1957. It stays high until the late 1970s, falls to about zero in the early 1980s, stays there until the mid 1990s and then decreases to its minimum in 2019 (panel a of the figure below). In a given cell the trend mode adds the same amount of precipitation in every month. The combination modes add an amount that changes sign through the year, so they move rain from one season to another. The leading one behaves like the product of the trend and the annual cycle: it oscillates once a year, its amplitude follows the size of the trend eigenfunction (panel b), and its sign through the year flips between 1957 and 2019, when the trend eigenfunction has the opposite sign (panel c).</p>
+<div class="column-page-right">
+<figure class="pr-figure pr-zoomable"><img src="precipitation-seasonal-cycle/trend_combination.webp" alt="Three panels: the trend eigenfunction from 1944 to 2024 with annual means; the trend × annual-cycle combination eigenfunction month by month with its amplitude; and the combination eigenfunction through the year in 1957 and 2019." width="2400" height="637" loading="lazy" decoding="async" data-zoom="precipitation-seasonal-cycle/trend_combination.webp"><figcaption>a, trend eigenfunction of Indo-Pacific SST: monthly values (grey) and annual means (green); the two years that are compared are marked. b, the leading trend × annual-cycle combination eigenfunction: real part month by month (green) and amplitude (grey); the amplitude follows the size of the trend eigenfunction. c, real part of the combination eigenfunction through the year in 1957 (blue) and 2019 (red): the seasonal pattern it adds in 1957 is removed, and more strongly, in 2019. The semiannual and triannual combination modes behave in the same way. The sign and phase of an eigenfunction are arbitrary. Click the figure to enlarge and zoom.</figcaption></figure>
+</div>
+<p>The same projection applied to SST, sea-level pressure, 10 m wind and 200 hPa height gives the circulation change that accompanies the precipitation change. Five patterns recur in the notes on the installations:</p>
+<ul>
+<li><strong>A wetter tropical western Pacific.</strong> The west Pacific warm pool warms more than the eastern equatorial Pacific, and from August to October the monsoon westerlies reach further east. Rain increases on Guam and Saipan, at Kwajalein and in the Philippines.</li>
+<li><strong>The North American monsoon gains in the west and loses in the east.</strong> Next to a Gulf of California that is 1.0 K warmer, July–September rain increases over north-west Mexico and Arizona. Over New Mexico, west Texas and the Colorado Front Range it decreases, while the southerly flow from the Gulf of Mexico over the southern Plains weakens.</li>
+<li><strong>Winter storms further north.</strong> In winter, sea-level pressure rises in the subtropics of the eastern Pacific and the eastern Atlantic and falls further north. Winter rain decreases in Hawaii, in the Pacific Northwest and in southern Spain, and increases in south-central Alaska. In California the wet season starts later and is concentrated in mid-winter.</li>
+<li><strong>More rain next to warmer seas in the south-east.</strong> The Gulf of Mexico and the Atlantic off Florida warm by about 0.75 K. Summer rain increases on the Gulf coast and in Florida, and rain increases in every month in the central Mississippi valley.</li>
+<li><strong>A warmer Arctic.</strong> In summer the surface of northern Baffin Bay warms by 2.9 K, and summer precipitation at Pituffik rises by about 60%.</li>
+</ul>
+<div class="column-page-right">
+<figure class="pr-figure pr-zoomable"><img src="precipitation-seasonal-cycle/overview_circulation.webp" alt="Maps of the reconstructed change of precipitation, sea-level pressure, sea surface temperature, 200 hPa height and 10 m wind in the four seasons." width="1440" height="1580" loading="lazy" decoding="async" srcset="precipitation-seasonal-cycle/overview_circulation.webp 1440w, precipitation-seasonal-cycle/overview_circulation_hi.webp 2880w" sizes="(max-width: 1440px) 100vw, 1440px" data-zoom="precipitation-seasonal-cycle/overview_circulation_hi.webp"><figcaption>Reconstructed change from 1957 to 2019 in each season. Left: precipitation (colour) and sea-level pressure (contours). Right: SST (colour), 200 hPa height with the zonal mean removed (contours) and 10 m wind (arrows). Click the maps to enlarge them; scroll, pinch or use the + and − buttons to zoom in, and drag to move.</figcaption></figure>
+</div>
+</section>
+<section id="data-and-method" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="data-and-method">Data and method</h2>
+<p>Beyond weeks and months, the hazards described in <a href="../demonstration/index.html">The problem</a> also depend on slower changes. Over decades, a rainy season can start later, end earlier, weaken or strengthen. This page shows how the seasonal cycle of precipitation changes at DoW installations: first at the sites of the <a href="../demonstration/stations.html">station networks</a> of the demonstration, then at other Air Force, Space Force and joint bases in the United States and overseas. It uses <strong>only the part of the change that follows the long-term trend</strong>.</p>
+<p>The changes are read from the same Koopman spectrum of Indo-Pacific sea surface temperature (SST) that the demonstration uses for ENSO (see <a href="../demonstration/era5-monthly.html#koopman-modes-of-indo-pacific-sea-surface-temperature">ERA5 monthly</a>). Besides the annual cycle and a trend mode, this spectrum contains <strong>combination modes</strong>: eigenfunctions that behave like the product of the trend and the annual cycle or one of its harmonics. They describe a seasonal cycle whose amplitude and timing change as the trend progresses <span class="citation" data-cites="froyland2024">(<a href="#ref-froyland2024" role="doc-biblioref">Froyland et al. 2024</a>)</span>. Projecting monthly ERA5 precipitation onto the annual-cycle modes, the trend mode and the combination modes gives, for every grid cell, a seasonal cycle that changes with the trend and with nothing else. ENSO and other variability are carried by other modes and are left out.</p>
+<p>The seasonal cycle is compared between <strong>1957 and 2019</strong>, the two years in which the trend eigenfunction is at its extremes. The analysis covers 331 installations. The 29 with the clearest or the most relevant changes are <a href="#selected-installations">shown above</a>, grouped by region.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Eigenfunctions</td>
+<td>From Indo-Pacific SST: the constant and three annual-cycle pairs (annual, semiannual, triannual), one trend mode, and three pairs of trend × annual-cycle combination modes</td>
+</tr>
+<tr class="even">
+<td>Reconstructed fields</td>
+<td>ERA5 monthly total precipitation on a 0.5° grid, March 1944 to August 2024; 2 m temperature for the climate zones; SST, sea-level pressure, 10 m wind and 200 hPa height for the circulation</td>
+</tr>
+<tr class="odd">
+<td>Reconstruction</td>
+<td>Projection of each field onto the Koopman eigenfunctions; only the modes listed above are kept. For comparison, lag-averaged reconstructions <span class="citation" data-cites="giannakis2012">(<a href="#ref-giannakis2012" role="doc-biblioref">Giannakis and Majda 2012</a>)</span> with Koopman and with NLSA eigenfunctions. Where the sum of the modes is negative in a dry month, it is set to zero</td>
+</tr>
+<tr class="even">
+<td>Years compared</td>
+<td>1957 and 2019, the years with the highest and the lowest annual mean of the trend eigenfunction</td>
+</tr>
+<tr class="odd">
+<td>Installations</td>
+<td>Each installation is represented by the ERA5 grid cell (0.5°, about 50 km) that contains it. Installations in the same cell share one result</td>
+</tr>
+<tr class="even">
+<td>Climate zones</td>
+<td>Köppen–Geiger classes with the criteria of <span class="citation" data-cites="beck2018">(<a href="#ref-beck2018" role="doc-biblioref">Beck et al. 2018</a>)</span>, from the reconstructed monthly precipitation and temperature of each of the two years. The zone borders drawn on the maps are those of the ERA5 normals for 1991–2020</td>
+</tr>
+<tr class="odd">
+<td>Not used</td>
+<td>Station records, and raw ERA5 values of single years or decades. The reconstruction is not expected to match them, because ENSO and other variability also act on the observed rainfall</td>
+</tr>
+</tbody>
+</table>
+<section id="why-two-single-years" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="why-two-single-years">Why two single years</h3>
+<p>A reconstruction for one year is not the weather of that year. It is the seasonal cycle that belongs to the value of the trend eigenfunction in that year. The eigenfunctions are functions of a 49-month window of SST, so they vary slowly: the trend eigenfunction changes by at most 1.6% of its range from one month to the next, and the first combination pair follows the product of the trend and the annual cycle to within about 1%. The reconstructed cycle is therefore close to A(month) + ζ(year) × B(month), where ζ is the trend eigenfunction. A decade mean only averages ζ; there is no noise in these modes for it to remove.</p>
+<p>The first and the last full year of the record, 1945 and 2023, could be used as well, because the embedding window does not distort them. They are not the extremes of the trend, however: ζ is highest in 1957 and lowest in 2019. The contrast between 1957 and 2019 is 30% larger than between the decade means of 1945–1954 and 2014–2023, and 25% larger than between 1945 and 2023. The patterns are the same; the changes are larger and easier to see.</p>
+</section>
+</section>
+<section id="installations-examined" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="installations-examined">Installations examined</h2>
+<p>The analysis covers <strong>331 installations in 280 grid cells</strong>: the 145 stations of the three <a href="../demonstration/stations.html">station networks</a> of the demonstration, and 186 other installations of the Air Force, the Space Force and the other services in the United States and overseas. Air Force and Space Force installations lie in 98 of the cells. The list of the other installations was compiled for this page from public sources. It is not an official list and it is not complete; it includes host-nation bases that U.S. forces use.</p>
+<p><strong>Mexico.</strong> The United States has no military installations in Mexico. The 14 Mexican airports in the list belong to the southwestern station network, because the North American monsoon reaches Arizona and New Mexico through north-west Mexico. They show the largest changes of that network.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Region</th>
+<th>Installations</th>
+<th>Grid cells</th>
+<th>Change of annual precipitation: median (range)</th>
+<th>Main change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Southwestern United States (station network)</td>
+<td>100</td>
+<td>68</td>
+<td>+2% (−10% to +83%)</td>
+<td>Winter rain more concentrated in California; more monsoon rain in the Sonoran Desert and north-west Mexico; less monsoon rain and more autumn rain in New Mexico and west Texas</td>
+</tr>
+<tr class="even">
+<td>Tropical western Pacific (station network)</td>
+<td>49</td>
+<td>42</td>
+<td>+32% (+10% to +49%)</td>
+<td>Wetter at every station; in the Marianas the gain falls in the rainy season</td>
+</tr>
+<tr class="odd">
+<td>Greenland (station network)</td>
+<td>1</td>
+<td>1</td>
+<td>+28%</td>
+<td>More precipitation in summer, less in mid-winter</td>
+</tr>
+<tr class="even">
+<td>Contiguous United States</td>
+<td>99</td>
+<td>94</td>
+<td>+11% (−22% to +36%)</td>
+<td>Wetter in the central and south-eastern states; drier in the Pacific Northwest, in the Great Basin and along the Colorado Front Range</td>
+</tr>
+<tr class="odd">
+<td>Alaska</td>
+<td>11</td>
+<td>11</td>
+<td>+9% (+1% to +34%)</td>
+<td>Wetter in late summer and in early winter</td>
+</tr>
+<tr class="even">
+<td>Hawaii</td>
+<td>6</td>
+<td>4</td>
+<td>−30% (−44% to −22%)</td>
+<td>Less winter rain</td>
+</tr>
+<tr class="odd">
+<td>Japan and Korea</td>
+<td>11</td>
+<td>7</td>
+<td>+5% (−10% to +24%)</td>
+<td>Small, except more early-summer rain on Okinawa</td>
+</tr>
+<tr class="even">
+<td>Southeast Asia, Australia and Indian Ocean</td>
+<td>15</td>
+<td>15</td>
+<td>+16% (−24% to +43%)</td>
+<td>Wetter in the Philippines, in Singapore and on Diego Garcia; drier in western Australia</td>
+</tr>
+<tr class="odd">
+<td>Europe</td>
+<td>19</td>
+<td>18</td>
+<td>+6% (−26% to +29%)</td>
+<td>Less winter rain in southern Spain; wetter in the United Kingdom and Germany; small in Italy and south-east Europe</td>
+</tr>
+<tr class="even">
+<td>Atlantic islands</td>
+<td>3</td>
+<td>3</td>
+<td>+6% (−4% to +7%)</td>
+<td>Small</td>
+</tr>
+<tr class="odd">
+<td>Middle East</td>
+<td>8</td>
+<td>8</td>
+<td>+8% (−34% to +168%)</td>
+<td>Almost no rain in either year, so the relative changes say little</td>
+</tr>
+<tr class="even">
+<td>Africa</td>
+<td>2</td>
+<td>2</td>
+<td>−34% (−50% to −18%)</td>
+<td>Drier, but ERA5 precipitation is doubtful here</td>
+</tr>
+<tr class="odd">
+<td>Caribbean and Central America</td>
+<td>7</td>
+<td>7</td>
+<td>+7% (−9% to +17%)</td>
+<td>Small</td>
+</tr>
+</tbody>
+</table>
+<p>By the kind of change, 136 cells become <strong>wetter</strong> (annual precipitation up by 10% or more), 30 become <strong>drier</strong> (down by 10% or more), 34 keep their annual total within 10% but change the timing of the rain (<strong>seasonal shift</strong>: at least 8% of the annual total moves to other months, or two seasons change strongly in opposite directions), and 80 change <strong>little</strong>.</p>
+<section id="how-the-installations-were-chosen" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="how-the-installations-were-chosen">How the installations were chosen</h3>
+<p>The 29 selected installations were chosen in three steps. The anchor sites of the southwestern network, the forward sites in the western Pacific and Pituffik are included whatever the size of the change, because the demonstration is built around them. The one exception is San Nicolas Island, which hardly changes (+2%); Loreto, the largest change of the network, is shown in its place. Fort Wingate is added because the network has no station on the Colorado Plateau, where the monsoon loses most. To these are added the installations with the largest changes in each region, one for each regional pattern; neighbouring installations with the same change are named in the notes. Installations are left out where the two reconstruction techniques disagree (for example Barksdale, Tinker and Yokota), where almost no rain falls (the bases around the Persian Gulf) and where ERA5 precipitation is doubtful (Camp Lemonnier in Djibouti).</p>
+</section>
+</section>
+<section id="limits" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="limits">Limits</h2>
+<ul>
+<li><strong>The trend only, by design.</strong> The reconstruction keeps the annual cycle, the trend and their combination modes. It is the change of the seasonal cycle that follows the long-term trend. It is not the observed rainfall of 1957 or 2019, which also contains ENSO and other variability, and this page does not compare it with station records or other raw data. How other modes add to or offset these changes is left for later work.</li>
+<li><strong>A grid cell, not a rain gauge.</strong> Each result is the reconstruction at the ERA5 grid cell (0.5°, about 50 km) that contains the installation. ERA5 does not resolve small islands or steep mountains: at island sites the result is close to the rainfall of the surrounding ocean.</li>
+<li><strong>A projection, not an attribution.</strong> The eigenfunctions come from Indo-Pacific SST alone. The notes on dynamical origin describe circulation changes in the same modes that occur together with the precipitation change; they do not establish a cause.</li>
+<li><strong>ERA5 precipitation is a model product</strong> <span class="citation" data-cites="hersbach2020">(<a href="#ref-hersbach2020" role="doc-biblioref"><span class="nocase">Hersbach et al.</span> 2020</a>)</span>. It is less reliable in the early decades, in the tropics and in the high Arctic. A jump in the reanalysis that resembles the trend in time would be projected onto the trend mode.</li>
+<li><strong>One trend mode.</strong> The reconstruction moves in one direction between its extremes; it cannot show a recovery. In dry months the sum of the modes can be negative; it is then set to zero.</li>
+<li><strong>Climate zones from the reconstruction.</strong> Köppen–Geiger classes are normally computed from 30-year means. Here they are computed from the reconstructed cycle of each year, which contains no year-to-year variability, so they describe the climate that the trend points to. Near a border a small change is enough to switch class.</li>
+<li><strong>The list of installations</strong> is not official and not complete.</li>
+</ul>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-beck2018" class="csl-entry" role="listitem">
+Beck, H. E., N. E. Zimmermann, T. R. McVicar, N. Vergopolan, A. Berg, and E. F. Wood. 2018. <span>“Present and Future <span>Köppen-Geiger</span> Climate Classification Maps at 1-Km Resolution.”</span> <em>Scientific Data</em> 5: 180214. <a href="https://doi.org/10.1038/sdata.2018.214">https://doi.org/10.1038/sdata.2018.214</a>.
+</div>
+<div id="ref-froyland2024" class="csl-entry" role="listitem">
+Froyland, G., D. Giannakis, E. Luna, and J. Slawinska. 2024. <span>“Revealing Trends and Persistent Cycles of Non-Autonomous Systems with Operator-Theoretic Techniques: Applications to Past and Present Climate Dynamics.”</span> <em>Nature Communications</em> 15. <a href="https://doi.org/10.1038/s41467-024-48033-6">https://doi.org/10.1038/s41467-024-48033-6</a>.
+</div>
+<div id="ref-giannakis2012" class="csl-entry" role="listitem">
+Giannakis, D., and A. J. Majda. 2012. <span>“Nonlinear <span>Laplacian</span> Spectral Analysis for Time Series with Intermittency and Low-Frequency Variability.”</span> <em>Proceedings of the National Academy of Sciences</em> 109 (7): 2222–27. <a href="https://doi.org/10.1073/pnas.1118984109">https://doi.org/10.1073/pnas.1118984109</a>.
+</div>
+<div id="ref-hersbach2020" class="csl-entry" role="listitem">
+<span class="nocase">Hersbach, H., B. Bell, P. Berrisford, et al.</span> 2020. <span>“The <span>ERA5</span> Global Reanalysis.”</span> <em>Quarterly Journal of the Royal Meteorological Society</em> 146 (730): 1999–2049. <a href="https://doi.org/10.1002/qj.3803">https://doi.org/10.1002/qj.3803</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>DoW ESTCP project NH24-8392. See <a href="../funding.html">Resources</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="precipitation-seasonal-cycle/locations.js?v=a8b360f3" defer=""></script>
+<script src="precipitation-seasonal-cycle/regimes.js?v=f846b84a" defer=""></script>
+</body></html>

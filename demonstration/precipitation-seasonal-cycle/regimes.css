@@ -1,0 +1,151 @@
+/* Precipitation regime browser (see regimes.js). One location at a time, with arrows and a counter,
+   in the manner of a "selected publications" card: the figure on one side, comments on the other.
+   Without JavaScript the plain list inside the .pr-browser element stays as it is. */
+.pr-browser { margin: 1.25rem 0 1.5rem; container-type: inline-size; scroll-margin-top: 5rem; }
+.pr-browser.is-map { margin-bottom: 0.5rem; }
+.pr-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 0.6rem; }
+.pr-bar-title { font-weight: 600; }
+.pr-count { margin-left: auto; font-size: 0.85rem; color: #5b6b62; white-space: nowrap; }
+
+.pr-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; font-size: 0.88rem; }
+.pr-filters label { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; }
+.pr-filters select { font-size: 0.88rem; padding: 0.15rem 1.6rem 0.15rem 0.45rem; border: 1px solid rgba(0, 105, 62, 0.35); border-radius: 6px; background-color: #fff; max-width: 13rem; }
+
+/* Names of the group's locations: one small button each. */
+.pr-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem 0.35rem; margin: 0 0 0.7rem; }
+.pr-tab { font: inherit; font-size: 0.8rem; line-height: 1.5; padding: 0.05rem 0.6rem; border: 1px solid rgba(0, 105, 62, 0.35); border-radius: 999px; background: #fff; color: #2f3d36; cursor: pointer; }
+.pr-tab:hover, .pr-tab:focus-visible { border-color: var(--bs-primary, #00693e); outline: none; }
+.pr-tab.is-current { background: var(--bs-primary, #00693e); border-color: var(--bs-primary, #00693e); color: #fff; }
+
+/* The card with an arrow on each side. */
+.pr-frame { position: relative; padding: 0 3rem; }
+.pr-arrow { position: absolute; top: 5.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--bs-primary, #00693e);
+  background: rgba(255, 255, 255, 0.9); color: var(--bs-primary, #00693e); font-size: 1.7rem; line-height: 1; padding: 0 0 0.2rem; cursor: pointer; }
+.pr-arrow:hover:not(:disabled), .pr-arrow:focus-visible { background: var(--bs-primary, #00693e); color: #fff; }
+.pr-arrow:disabled { opacity: 0.35; cursor: default; }
+.pr-prev { left: 0; }
+.pr-next { right: 0; }
+
+.pr-card { background: #fff; border: 1px solid rgba(0, 105, 62, 0.18); border-radius: 10px; padding: 1.1rem 1.3rem 0.9rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 1.5rem; }
+.pr-card.from-right { animation: pr-in-right 0.28s ease-out; }
+.pr-card.from-left { animation: pr-in-left 0.28s ease-out; }
+@keyframes pr-in-right { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes pr-in-left { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pr-card.from-right, .pr-card.from-left { animation: none; } }
+/* Comments beside the figure when the browser itself is wide enough, under it otherwise. */
+@container (min-width: 1040px) {
+  .pr-card { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .pr-fig { align-self: start; }
+}
+
+.pr-fig { margin: 0; }
+.pr-fig img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; cursor: zoom-in; }
+.pr-fig img:focus-visible { outline: 2px solid #00693e; outline-offset: 2px; }
+.pr-fig figcaption { font-size: 0.78rem; line-height: 1.35; color: #5b6b62; margin-top: 0.35rem; }
+
+.pr-side { min-width: 0; }
+.pr-meta { font-size: 0.85rem; color: #5b6b62; margin: 0; }
+.pr-side .pr-title { font-size: 1.2rem; line-height: 1.3; margin: 0.3rem 0 0.2rem; text-wrap: balance; border: 0; padding: 0; }
+.pr-headline { font-size: 1rem; font-weight: 600; color: var(--bs-primary, #00693e); margin: 0 0 0.45rem; }
+.pr-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.55rem; }
+.pr-chip { display: inline-block; font-size: 0.74rem; line-height: 1.5; border: 1px solid rgba(0, 105, 62, 0.35); border-radius: 999px; padding: 0 0.55rem; color: #2f3d36; background: #f5f8f6; white-space: nowrap; }
+.pr-chip.pr-cat { color: #fff; border-color: transparent; }
+.pr-cat-reversal { background: #c2185b; }
+.pr-cat-timing { background: #6a3d9a; }
+.pr-cat-zone { background: #b34a00; }
+.pr-cat-wetter { background: #1b7837; }
+.pr-cat-drier { background: #8c510a; }
+.pr-cat-small { background: #5f6b66; }
+.pr-chip.pr-warn { border-color: #e0a030; background: #fff7e6; color: #7a4b00; }
+.pr-side .pr-sub { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b6b62; margin: 0.7rem 0 0.15rem; border: 0; padding: 0; }
+.pr-side p { margin: 0 0 0.4rem; font-size: 0.93rem; line-height: 1.45; }
+.pr-facts { margin: 0.2rem 0 0.4rem; font-size: 0.86rem; line-height: 1.4; display: grid; grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr); gap: 0.15rem 0.7rem; }
+.pr-facts dt { font-weight: 600; color: #4a4f4c; }
+.pr-facts dd { margin: 0; }
+.pr-numbers summary { cursor: pointer; font-size: 0.86rem; color: var(--bs-primary, #00693e); margin: 0.5rem 0 0.25rem; }
+.pr-side .pr-auto-label { font-size: 0.78rem !important; font-style: italic; color: #5b6b62; margin: 0 0 0.3rem; }
+.pr-caution { font-size: 0.82rem !important; color: #7a4b00; background: #fff7e6; border-left: 3px solid #e0a030; padding: 0.3rem 0.55rem; border-radius: 3px; }
+.pr-links { font-size: 0.86rem !important; margin-top: 0.5rem !important; }
+
+/* Phones: arrows go under the card, so the text keeps the full width. */
+@media (max-width: 575.98px) {
+  .pr-frame { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; padding: 0; }
+  .pr-stage { flex: 1 0 100%; }
+  .pr-arrow { position: static; order: 2; }
+  .pr-card { padding: 0.9rem 0.9rem 0.7rem; }
+}
+
+/* Map of the locations: the picture, with one button over each dot. */
+.pr-map { position: relative; margin: 0.5rem auto 0.25rem; max-width: 880px; }
+.pr-map img { display: block; width: 100%; height: auto; }
+.pr-dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border-radius: 50%; border: 2px solid transparent; background: transparent; cursor: pointer; }
+.pr-dot:hover, .pr-dot:focus-visible { border-color: #111; background: rgba(255, 255, 255, 0.35); outline: none; }
+.pr-dot.is-current { border-color: #d00000; box-shadow: 0 0 0 2px #fff; }
+.pr-dot.is-off { display: none; }
+.pr-dot-small { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-width: 1.5px; }
+.pr-mapnote { font-size: 0.8rem; color: #5b6b62; margin: 0 auto 0.8rem; max-width: 880px; }
+
+/* All locations as small pictures (panels a and b of each figure). */
+.pr-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 0.6rem; margin: 1rem 0 0; padding: 0; }
+.pr-thumb { display: block; text-align: left; padding: 0.3rem 0.3rem 0.4rem; border: 1px solid rgba(0, 105, 62, 0.18); border-radius: 8px; background: #fff; cursor: pointer; font: inherit; color: inherit; }
+.pr-thumb:hover, .pr-thumb:focus-visible { border-color: var(--bs-primary, #00693e); outline: none; }
+.pr-thumb.is-current { border-color: var(--bs-primary, #00693e); box-shadow: 0 0 0 2px rgba(0, 105, 62, 0.35); }
+.pr-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 384 / 331; border-radius: 4px; background: #f3f3f3; }
+.pr-thumb b { display: block; font-size: 0.8rem; font-weight: 600; line-height: 1.25; margin-top: 0.3rem; }
+.pr-thumb span { display: block; font-size: 0.74rem; line-height: 1.25; color: #5b6b62; }
+.pr-empty { font-size: 0.9rem; color: #5b6b62; padding: 1rem 0; }
+
+/* A figure enlarged over the page: click outside, the cross or Esc to close; arrows change location. */
+.pr-zoom { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+  padding: 2.5rem 1rem 1rem; background: rgba(20, 28, 24, 0.88); cursor: zoom-out; }
+.pr-zoom[hidden] { display: none; }
+.pr-zoom img { max-width: min(96vw, 1440px); max-height: calc(100vh - 7rem); background: #fff; border-radius: 4px; }
+.pr-zoom p { max-width: 60rem; margin: 0; color: #fff; font-size: 0.85rem; text-align: center; }
+.pr-zoom-close { position: absolute; top: 0.5rem; right: 0.9rem; border: 0; background: none; color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
+
+/* Static figures of the section. */
+.pr-figure { margin: 1rem 0 1.25rem; }
+.pr-figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.pr-figure figcaption { font-size: 0.85rem; line-height: 1.4; color: #4a4f4c; margin-top: 0.4rem; }
+.pr-fallback li { margin-bottom: 0.3rem; }
+
+/* Without JavaScript: the notes as plain text, the catalogue as a list of links. */
+.pr-fallback h3, .pr-fallback h4 { margin-top: 1.4rem; }
+ol.pr-fallback { columns: 2 22rem; font-size: 0.9rem; }
+
+/* Note at the top of a page that is not listed in the menus. */
+.pr-unlisted { font-size: 0.88rem; color: #5b6b62; border-left: 3px solid #b8c4be; padding: 0.15rem 0.7rem; margin: 0 0 1rem; }
+
+/* "On this page" in the left navigation column, under the entry of the page. Quarto's list in the right column folds
+   into a button whenever a wide figure card passes it; these pages leave the right column empty instead. */
+#quarto-sidebar nav.pr-toc-left { display: block; padding: 0; margin: 0.15rem 0 0.7rem 0.75rem; z-index: auto; }
+#quarto-sidebar nav.pr-toc-left.pr-toc-top { margin: 0.2rem 0 1.1rem 0.3rem; }
+#quarto-sidebar nav.pr-toc-left > h2 { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #5b6b62; margin: 0.3rem 0 0.3rem 0; border: 0; padding: 0; }
+#quarto-sidebar nav.pr-toc-left ul { list-style: none; margin: 0; padding: 0; }
+#quarto-sidebar nav.pr-toc-left > ul { font-size: 0.82rem; margin-left: 0; }
+#quarto-sidebar nav.pr-toc-left a { display: block; line-height: 1.25; padding: 0.22rem 0 0.22rem 0.6rem; border-left: 2px solid #d5dfd9; color: inherit; text-decoration: none; }
+#quarto-sidebar nav.pr-toc-left ul ul a { padding-left: 1.3rem; font-size: 0.78rem; }
+#quarto-sidebar nav.pr-toc-left a.active { border-left-color: var(--bs-primary, #00693e); color: var(--bs-primary, #00693e) !important; font-weight: 600; }
+#quarto-sidebar nav.pr-toc-left a:hover { color: var(--bs-primary, #00693e) !important; }
+/* Keep every entry of the list visible, so that the list does not grow and shrink while the page scrolls. */
+#quarto-sidebar nav.pr-toc-left ul.collapse:not(.show) { display: block; }
+
+/* Figures that can be enlarged and zoomed (regimes.js): the viewer over the page. */
+.pr-zoomable img { cursor: zoom-in; }
+.pr-zoomable img:focus-visible { outline: 2px solid var(--bs-primary, #00693e); outline-offset: 2px; }
+html.pr-zv-open { overflow: hidden; }
+.pr-zv { position: fixed; inset: 0; z-index: 2100; display: flex; flex-direction: column; background: #18211c; }
+.pr-zv[hidden] { display: none; }
+.pr-zv-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.8rem; color: #fff; font-size: 0.85rem; }
+.pr-zv-bar span { margin-right: auto; opacity: 0.85; }
+.pr-zv-bar button { min-width: 2.4rem; height: 2.2rem; padding: 0 0.6rem; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08); color: #fff; font: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.pr-zv-bar button:hover, .pr-zv-bar button:focus-visible { background: rgba(255, 255, 255, 0.24); outline: none; }
+.pr-zv-bar button:disabled { opacity: 0.35; cursor: default; }
+.pr-zv-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; touch-action: none; cursor: default; }
+.pr-zv-stage.is-zoomed { cursor: grab; }
+.pr-zv-stage.is-dragging.is-zoomed { cursor: grabbing; }
+.pr-zv-stage img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; transform-origin: 0 0; background: #fff; user-select: none; -webkit-user-select: none; }
+.pr-zv-cap { margin: 0; padding: 0.4rem 1rem 0.6rem; color: #fff; font-size: 0.8rem; line-height: 1.35; text-align: center; max-height: 22vh; overflow: auto; }
+@media (max-width: 575.98px) { .pr-zv-bar span { display: none; } .pr-zv-bar { justify-content: flex-end; } }
+
