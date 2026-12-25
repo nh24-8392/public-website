@@ -113,8 +113,8 @@
   // Load the real page: the service worker now answers for this address.
   function enter() {
     var n = 0;
-    try { var t = JSON.parse(sessionStorage.getItem('nh24-lock-tries') || '[]').filter(function (x) { return Date.now() - x < 15000; });
-      n = t.length; t.push(Date.now()); sessionStorage.setItem('nh24-lock-tries', JSON.stringify(t)); } catch (e) {}
+    try { var t = JSON.parse(sessionStorage.getItem('nh24-lock-tries-global-survey') || '[]').filter(function (x) { return Date.now() - x < 15000; });
+      n = t.length; t.push(Date.now()); sessionStorage.setItem('nh24-lock-tries-global-survey', JSON.stringify(t)); } catch (e) {}
     if (n >= 2) { form.hidden = true; say('The page did not open. Please reload it, or try another browser.', true); return; }
     say('Opening…');
     location.reload();
@@ -138,7 +138,7 @@
       var days = remember.checked ? 30 : 0.5;
       return ready.then(function () {
         return store({ id: 'main', salt: CFG.salt, aes: keys.aes, mac: keys.mac, exp: Date.now() + days * 86400000 });
-      }).then(function () { try { sessionStorage.removeItem('nh24-lock-tries'); } catch (e) {} enter(); });
+      }).then(function () { try { sessionStorage.removeItem('nh24-lock-tries-global-survey'); } catch (e) {} enter(); });
     }).catch(function () { go.disabled = false; say('Could not check the password. Please check your connection and try again.', true); });
   });
 })();
