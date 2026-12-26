@@ -48,7 +48,8 @@ function serve(request, rel, scope) {
     if (!k) return fetch(request);
     var path = new TextEncoder().encode(CFG.section + '/' + rel);
     return crypto.subtle.sign('HMAC', k.mac, path).then(function (sig) {
-      return fetch(scope + 'd/' + hex(sig) + '.bin');
+      // Pages, scripts, styles and maps are checked for a newer version at every load; the many station pictures are not.
+      return fetch(scope + 'd/' + hex(sig) + '.bin', { cache: /^(fig|thumb|attr)\//.test(rel) ? 'default' : 'no-cache' });
     }).then(function (r) {
       if (!r.ok) return fetch(request);
       return r.arrayBuffer().then(function (buf) {
