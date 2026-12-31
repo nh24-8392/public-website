@@ -3,7 +3,7 @@
    this service worker decrypts them in the browser and serves them at their usual addresses.
    Without the password it does nothing, and the browser shows the lock page. */
 'use strict';
-var CFG = {"salt": "WDIJ7c4D0RWr3CGPymlSkQ==", "iter": 600000, "db": "nh24-protected-pages", "section": "el-nino-hazards"};
+var CFG = {"salt": "WDIJ7c4D0RWr3CGPymlSkQ==", "iter": 600000, "db": "nh24-protected-pages"};
 var cache = { at: 0, keys: null };
 
 self.addEventListener('install', function () { self.skipWaiting(); });
@@ -34,6 +34,18 @@ function readKeys() {
   }).catch(function () { return null; }).then(function (k) { cache = { at: Date.now(), keys: k }; return k; });
 }
 
+// The label under which this folder's files were encrypted, itself encrypted.
+var label = null;
+function readLabel(k, scope) {
+  if (label !== null) return Promise.resolve(label);
+  return fetch(scope + 'd/label.bin').then(function (r) {
+    if (!r.ok) throw new Error('network');
+    return r.arrayBuffer();
+  }).then(function (buf) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: new TextEncoder().encode('label') }, k.aes, buf.slice(12));
+  }).then(function (plain) { label = new TextDecoder().decode(plain); return label; });
+}
+
 function hex(buf) {
   var b = new Uint8Array(buf), s = '';
   for (var i = 0; i < 16; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16);
@@ -46,8 +58,11 @@ var TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=ut
 function serve(request, rel, scope) {
   return readKeys().then(function (k) {
     if (!k) return fetch(request);
-    var path = new TextEncoder().encode(CFG.section + '/' + rel);
-    return crypto.subtle.sign('HMAC', k.mac, path).then(function (sig) {
+    var path;
+    return readLabel(k, scope).then(function (section) {
+      path = new TextEncoder().encode(section + '/' + rel);
+      return crypto.subtle.sign('HMAC', k.mac, path);
+    }).then(function (sig) {
       // Pages, scripts, styles and maps are checked for a newer version at every load; the many station pictures are not.
       return fetch(scope + 'd/' + hex(sig) + '.bin', { cache: /^(fig|thumb|attr)\//.test(rel) ? 'default' : 'no-cache' });
     }).then(function (r) {
