@@ -1,0 +1,88 @@
+id,name,lat,lon,region,period,observed_1991_2020_mm_day,models_wetter_of_17,annual_change_percent_lowest,annual_change_percent_highest,season_of_best_agreement,models_wetter_in_season_of_17,season_change_mm_day_lowest,season_change_mm_day_highest,models_flip_of_17,models_flip_from_gpcp_of_17,era5_trend_1957_2019_percent
+kvbg-vandenberg-space-force-base,"Vandenberg Space Force Base, California",34.5,-120.5,Southwestern United States (station network),ssp585,1.04,8,-42.7,46.1,Apr–Jun,3,-0.36,0.14,0,0,11.9
+kvbg-vandenberg-space-force-base,"Vandenberg Space Force Base, California",34.5,-120.5,Southwestern United States (station network),ssp245,1.04,11,-19.7,38.2,Jul–Sep,17,0.00,0.15,0,0,11.9
+kvbg-vandenberg-space-force-base,"Vandenberg Space Force Base, California",34.5,-120.5,Southwestern United States (station network),hist,1.04,9,-14.5,33.4,Dec–Feb,13,-0.46,0.91,0,0,11.9
+kedw-edwards-air-force-base,"Edwards Air Force Base, California",35.0,-118.0,Southwestern United States (station network),ssp585,0.40,8,-66.4,104.5,Jul–Sep,14,-0.02,0.56,0,0,3.2
+kedw-edwards-air-force-base,"Edwards Air Force Base, California",35.0,-118.0,Southwestern United States (station network),ssp245,0.40,11,-56.1,76.0,Jul–Sep,13,-0.03,0.25,0,0,3.2
+kedw-edwards-air-force-base,"Edwards Air Force Base, California",35.0,-118.0,Southwestern United States (station network),hist,0.40,10,-23.2,73.2,Jan–Mar,11,-0.47,0.65,0,0,3.2
+knjk-naval-air-facility-el-centro,"Naval Air Facility El Centro, California",33.0,-115.5,Southwestern United States (station network),ssp585,0.20,7,-54.8,169.7,Aug–Oct,13,-0.08,0.78,0,0,14.8
+knjk-naval-air-facility-el-centro,"Naval Air Facility El Centro, California",33.0,-115.5,Southwestern United States (station network),ssp245,0.20,6,-50.9,101.0,Feb–Apr,5,-0.26,0.41,0,0,14.8
+knjk-naval-air-facility-el-centro,"Naval Air Facility El Centro, California",33.0,-115.5,Southwestern United States (station network),hist,0.20,8,-26.0,48.1,Nov–Jan,13,-0.26,0.25,0,0,14.8
+knyl-marine-corps-air-station-yuma,"Marine Corps Air Station Yuma, Arizona",32.5,-114.5,Southwestern United States (station network),ssp585,0.25,7,-51.3,133.0,Jul–Sep,13,-0.14,0.58,0,0,30.5
+knyl-marine-corps-air-station-yuma,"Marine Corps Air Station Yuma, Arizona",32.5,-114.5,Southwestern United States (station network),ssp245,0.25,5,-44.4,75.4,Feb–Apr,5,-0.28,0.36,0,0,30.5
+knyl-marine-corps-air-station-yuma,"Marine Corps Air Station Yuma, Arizona",32.5,-114.5,Southwestern United States (station network),hist,0.25,9,-24.9,39.9,Nov–Jan,11,-0.21,0.23,0,0,30.5
+kluf-luke-air-force-base,"Luke Air Force Base, Arizona",33.5,-112.5,Southwestern United States (station network),ssp585,0.62,7,-50.0,72.6,Mar–May,3,-0.34,0.10,1,0,10.4
+kluf-luke-air-force-base,"Luke Air Force Base, Arizona",33.5,-112.5,Southwestern United States (station network),ssp245,0.62,6,-31.4,43.7,Mar–May,4,-0.31,0.17,0,0,10.4
+kluf-luke-air-force-base,"Luke Air Force Base, Arizona",33.5,-112.5,Southwestern United States (station network),hist,0.62,8,-21.1,25.3,Apr–Jun,5,-0.25,0.12,1,2,10.4
+kdma-davismonthan-air-force-base,"Davis–Monthan Air Force Base, Arizona",32.0,-111.0,Southwestern United States (station network),ssp585,0.71,5,-53.8,70.4,Mar–May,0,-0.27,-0.01,0,0,-3.6
+kdma-davismonthan-air-force-base,"Davis–Monthan Air Force Base, Arizona",32.0,-111.0,Southwestern United States (station network),ssp245,0.71,7,-33.2,39.5,Mar–May,3,-0.27,0.15,0,0,-3.6
+kdma-davismonthan-air-force-base,"Davis–Monthan Air Force Base, Arizona",32.0,-111.0,Southwestern United States (station network),hist,0.71,8,-24.4,25.9,Mar–May,5,-0.22,0.15,1,0,-3.6
+mmho-hermosillo-international-airport,"Hermosillo, Sonora, Mexico",29.0,-111.0,Southwestern United States (station network),ssp585,0.67,5,-49.0,80.4,Jan–Mar,4,-0.40,0.31,0,0,42.5
+mmho-hermosillo-international-airport,"Hermosillo, Sonora, Mexico",29.0,-111.0,Southwestern United States (station network),ssp245,0.67,8,-36.3,43.9,Jan–Mar,3,-0.32,0.20,0,0,42.5
+mmho-hermosillo-international-airport,"Hermosillo, Sonora, Mexico",29.0,-111.0,Southwestern United States (station network),hist,0.67,7,-29.4,28.5,Mar–May,3,-0.33,0.06,0,0,42.5
+mmlt-loreto-international-airport,"Loreto, Baja California Sur, Mexico",26.0,-111.5,Southwestern United States (station network),ssp585,0.57,4,-57.8,79.3,Jan–Mar,3,-0.25,0.15,1,1,82.9
+mmlt-loreto-international-airport,"Loreto, Baja California Sur, Mexico",26.0,-111.5,Southwestern United States (station network),ssp245,0.57,8,-26.0,63.4,Jan–Mar,2,-0.25,0.09,0,0,82.9
+mmlt-loreto-international-airport,"Loreto, Baja California Sur, Mexico",26.0,-111.5,Southwestern United States (station network),hist,0.57,5,-28.7,35.2,Feb–Apr,2,-0.28,0.08,0,0,82.9
+kabq-kirtland-air-force-base-albuquerque-sunport,"Kirtland Air Force Base, New Mexico",35.0,-106.5,Southwestern United States (station network),ssp585,0.93,8,-44.3,18.3,Mar–May,1,-0.65,0.10,0,0,-8.4
+kabq-kirtland-air-force-base-albuquerque-sunport,"Kirtland Air Force Base, New Mexico",35.0,-106.5,Southwestern United States (station network),ssp245,0.93,9,-13.6,18.0,Mar–May,6,-0.32,0.37,0,0,-8.4
+kabq-kirtland-air-force-base-albuquerque-sunport,"Kirtland Air Force Base, New Mexico",35.0,-106.5,Southwestern United States (station network),hist,0.93,8,-24.2,32.2,Jul–Sep,6,-0.44,0.23,0,0,-8.4
+fort-wingate-army-missile-launch-site,"Fort Wingate, New Mexico",35.5,-108.5,Contiguous United States,ssp585,1.02,10,-42.1,27.7,Mar–May,1,-0.64,0.07,0,1,-16.6
+fort-wingate-army-missile-launch-site,"Fort Wingate, New Mexico",35.5,-108.5,Contiguous United States,ssp245,1.02,10,-15.3,20.1,Dec–Feb,13,-0.24,0.23,0,0,-16.6
+fort-wingate-army-missile-launch-site,"Fort Wingate, New Mexico",35.5,-108.5,Contiguous United States,hist,1.02,6,-22.0,27.0,Mar–May,4,-0.25,0.31,0,0,-16.6
+kcvs-cannon-air-force-base,"Cannon Air Force Base, New Mexico",34.5,-103.5,Southwestern United States (station network),ssp585,1.06,9,-30.5,28.0,Feb–Apr,4,-0.43,0.46,0,0,-4.6
+kcvs-cannon-air-force-base,"Cannon Air Force Base, New Mexico",34.5,-103.5,Southwestern United States (station network),ssp245,1.06,9,-16.1,26.9,Dec–Feb,12,-0.11,0.19,0,0,-4.6
+kcvs-cannon-air-force-base,"Cannon Air Force Base, New Mexico",34.5,-103.5,Southwestern United States (station network),hist,1.06,6,-20.2,13.2,Jul–Sep,5,-0.37,0.20,0,0,-4.6
+klbb-lubbock-preston-smith-international-airport,"Lubbock, Texas",33.5,-102.0,Southwestern United States (station network),ssp585,1.28,9,-26.3,38.5,Mar–May,5,-0.44,1.36,1,0,-0.5
+klbb-lubbock-preston-smith-international-airport,"Lubbock, Texas",33.5,-102.0,Southwestern United States (station network),ssp245,1.28,10,-14.5,17.3,Oct–Dec,6,-0.20,0.22,0,0,-0.5
+klbb-lubbock-preston-smith-international-airport,"Lubbock, Texas",33.5,-102.0,Southwestern United States (station network),hist,1.28,6,-15.3,11.9,Jun–Aug,5,-0.34,0.18,0,0,-0.5
+pgua-andersen-air-force-base-guam,"Andersen Air Force Base, Guam",13.5,145.0,Tropical western Pacific (station network),ssp585,5.72,14,-3.7,40.8,Jul–Sep,16,-0.69,4.38,0,0,27.3
+pgua-andersen-air-force-base-guam,"Andersen Air Force Base, Guam",13.5,145.0,Tropical western Pacific (station network),ssp245,5.72,14,-6.5,32.1,Aug–Oct,15,-0.70,3.86,0,0,27.3
+pgua-andersen-air-force-base-guam,"Andersen Air Force Base, Guam",13.5,145.0,Tropical western Pacific (station network),hist,5.72,11,-12.2,18.7,Jul–Sep,14,-0.49,2.14,0,0,27.3
+pgsn-saipan-and-tinian,"Saipan and Tinian, Northern Mariana Islands",15.0,145.5,Tropical western Pacific (station network),ssp585,5.10,14,-1.2,39.1,Jul–Sep,15,-0.09,4.02,0,0,20.7
+pgsn-saipan-and-tinian,"Saipan and Tinian, Northern Mariana Islands",15.0,145.5,Tropical western Pacific (station network),ssp245,5.10,12,-8.8,27.1,Dec–Feb,15,-0.68,0.69,0,0,20.7
+pgsn-saipan-and-tinian,"Saipan and Tinian, Northern Mariana Islands",15.0,145.5,Tropical western Pacific (station network),hist,5.10,11,-9.8,18.2,Jun–Aug,14,-0.69,2.06,0,0,20.7
+pwak-wake-island-airfield,Wake Island,19.5,166.5,Tropical western Pacific (station network),ssp585,2.64,15,-5.8,32.3,Sep–Nov,16,-0.40,3.07,0,0,9.8
+pwak-wake-island-airfield,Wake Island,19.5,166.5,Tropical western Pacific (station network),ssp245,2.64,12,-11.7,25.7,Oct–Dec,15,-0.22,0.95,0,0,9.8
+pwak-wake-island-airfield,Wake Island,19.5,166.5,Tropical western Pacific (station network),hist,2.64,10,-8.1,58.3,May–Jul,12,-0.29,1.08,0,0,9.8
+pkwa-bucholz-army-airfield-kwajalein-atoll,"Kwajalein Atoll, Marshall Islands",8.5,167.5,Tropical western Pacific (station network),ssp585,7.41,11,-15.8,26.6,Jul–Sep,16,-2.29,3.02,0,0,23.1
+pkwa-bucholz-army-airfield-kwajalein-atoll,"Kwajalein Atoll, Marshall Islands",8.5,167.5,Tropical western Pacific (station network),ssp245,7.41,10,-10.3,14.1,Jul–Sep,15,-0.89,2.08,0,0,23.1
+pkwa-bucholz-army-airfield-kwajalein-atoll,"Kwajalein Atoll, Marshall Islands",8.5,167.5,Tropical western Pacific (station network),hist,7.41,8,-20.5,13.8,Dec–Feb,11,-1.45,2.38,0,0,23.1
+rplc-clark-air-base-subic-bay-and-basa-air-base,"Clark Air Base, Subic Bay and Basa Air Base, Philippines",15.0,120.5,Tropical western Pacific (station network),ssp585,5.79,15,-5.7,23.0,Sep–Nov,13,-1.87,3.07,0,0,29.7
+rplc-clark-air-base-subic-bay-and-basa-air-base,"Clark Air Base, Subic Bay and Basa Air Base, Philippines",15.0,120.5,Tropical western Pacific (station network),ssp245,5.79,13,-2.2,16.1,Jul–Sep,15,-0.45,3.33,0,0,29.7
+rplc-clark-air-base-subic-bay-and-basa-air-base,"Clark Air Base, Subic Bay and Basa Air Base, Philippines",15.0,120.5,Tropical western Pacific (station network),hist,5.79,4,-9.6,6.2,Sep–Nov,4,-1.49,1.16,0,0,29.7
+bgtl-pituffik-space-base,"Pituffik Space Base, Greenland",76.5,-68.5,Greenland (station network),ssp585,0.93,17,23.5,105.5,Aug–Oct,17,0.22,1.35,0,0,27.7
+bgtl-pituffik-space-base,"Pituffik Space Base, Greenland",76.5,-68.5,Greenland (station network),ssp245,0.93,17,6.9,35.4,Nov–Jan,17,0.09,0.43,0,0,27.7
+bgtl-pituffik-space-base,"Pituffik Space Base, Greenland",76.5,-68.5,Greenland (station network),hist,0.93,16,-3.1,29.4,Jul–Sep,15,-0.19,0.50,0,0,27.7
+phnl-joint-base-pearl-harbor-hickam-and-other-oahu-bases,"Joint Base Pearl Harbor-Hickam, Oʻahu, Hawaii",21.5,-158.0,Hawaii,ssp585,1.34,10,-23.6,72.2,Sep–Nov,14,-0.13,4.00,1,0,-34.8
+phnl-joint-base-pearl-harbor-hickam-and-other-oahu-bases,"Joint Base Pearl Harbor-Hickam, Oʻahu, Hawaii",21.5,-158.0,Hawaii,ssp245,1.34,7,-16.2,51.1,Sep–Nov,14,-0.61,1.81,2,0,-34.8
+phnl-joint-base-pearl-harbor-hickam-and-other-oahu-bases,"Joint Base Pearl Harbor-Hickam, Oʻahu, Hawaii",21.5,-158.0,Hawaii,hist,1.34,7,-18.9,40.6,Aug–Oct,12,-0.52,0.67,0,0,-34.8
+paed-joint-base-elmendorf-richardson,"Joint Base Elmendorf-Richardson, Alaska",61.5,-150.0,Alaska,ssp585,2.21,17,26.0,95.7,Oct–Dec,17,0.75,2.60,0,0,13.5
+paed-joint-base-elmendorf-richardson,"Joint Base Elmendorf-Richardson, Alaska",61.5,-150.0,Alaska,ssp245,2.21,17,6.8,43.3,Oct–Dec,17,0.11,1.09,0,0,13.5
+paed-joint-base-elmendorf-richardson,"Joint Base Elmendorf-Richardson, Alaska",61.5,-150.0,Alaska,hist,2.21,14,-6.8,25.3,Nov–Jan,15,-0.34,0.87,0,0,13.5
+ktcm-joint-base-lewis-mcchord,"Joint Base Lewis-McChord, Washington",47.0,-122.5,Contiguous United States,ssp585,3.88,15,-6.2,19.0,Sep–Nov,17,0.09,1.52,0,0,-13.0
+ktcm-joint-base-lewis-mcchord,"Joint Base Lewis-McChord, Washington",47.0,-122.5,Contiguous United States,ssp245,3.88,15,-1.6,10.7,Nov–Jan,15,-0.31,1.31,0,0,-13.0
+ktcm-joint-base-lewis-mcchord,"Joint Base Lewis-McChord, Washington",47.0,-122.5,Contiguous United States,hist,3.88,9,-9.6,21.0,Feb–Apr,12,-0.29,1.07,0,0,-13.0
+ktnx-tonopah-test-range,"Tonopah Test Range, Nevada",38.0,-117.0,Contiguous United States,ssp585,0.53,11,-36.3,93.9,Jul–Sep,16,-0.13,1.36,5,2,-21.6
+ktnx-tonopah-test-range,"Tonopah Test Range, Nevada",38.0,-117.0,Contiguous United States,ssp245,0.53,12,-13.6,68.0,Jul–Sep,16,-0.07,0.69,0,0,-21.6
+ktnx-tonopah-test-range,"Tonopah Test Range, Nevada",38.0,-117.0,Contiguous United States,hist,0.53,13,-13.4,64.6,Dec–Feb,14,-0.16,0.61,2,0,-21.6
+kcos-peterson-and-schriever-space-force-bases,"Peterson and Schriever Space Force Bases, Colorado",39.0,-104.5,Contiguous United States,ssp585,1.31,11,-26.9,24.5,Dec–Feb,17,0.16,0.50,0,0,-12.7
+kcos-peterson-and-schriever-space-force-bases,"Peterson and Schriever Space Force Bases, Colorado",39.0,-104.5,Contiguous United States,ssp245,1.31,14,-6.4,18.2,Dec–Feb,17,0.02,0.25,0,0,-12.7
+kcos-peterson-and-schriever-space-force-bases,"Peterson and Schriever Space Force Bases, Colorado",39.0,-104.5,Contiguous United States,hist,1.31,8,-21.9,17.0,Jan–Mar,13,-0.24,0.22,0,0,-12.7
+kblv-scott-air-force-base,"Scott Air Force Base, Illinois",38.5,-90.0,Contiguous United States,ssp585,3.07,15,-3.8,25.1,Feb–Apr,17,0.13,1.59,0,1,30.2
+kblv-scott-air-force-base,"Scott Air Force Base, Illinois",38.5,-90.0,Contiguous United States,ssp245,3.07,15,-5.2,19.3,Feb–Apr,16,-0.15,0.84,0,0,30.2
+kblv-scott-air-force-base,"Scott Air Force Base, Illinois",38.5,-90.0,Contiguous United States,hist,3.07,9,-10.5,11.4,Nov–Jan,13,-0.18,0.40,0,0,30.2
+kbix-keesler-air-force-base,"Keesler Air Force Base, Mississippi",30.5,-89.0,Contiguous United States,ssp585,4.14,11,-14.3,17.4,Sep–Nov,17,0.00,1.36,1,1,20.2
+kbix-keesler-air-force-base,"Keesler Air Force Base, Mississippi",30.5,-89.0,Contiguous United States,ssp245,4.14,11,-2.7,11.6,Sep–Nov,15,-0.25,0.69,0,0,20.2
+kbix-keesler-air-force-base,"Keesler Air Force Base, Mississippi",30.5,-89.0,Contiguous United States,hist,4.14,7,-4.3,8.8,Aug–Oct,6,-0.63,0.61,0,0,20.2
+kcof-patrick-space-force-base,"Patrick Space Force Base, Florida",28.0,-80.5,Contiguous United States,ssp585,2.98,12,-14.1,14.4,Oct–Dec,17,0.16,1.85,1,0,29.0
+kcof-patrick-space-force-base,"Patrick Space Force Base, Florida",28.0,-80.5,Contiguous United States,ssp245,2.98,12,-10.1,18.6,Oct–Dec,17,0.14,1.01,0,0,29.0
+kcof-patrick-space-force-base,"Patrick Space Force Base, Florida",28.0,-80.5,Contiguous United States,hist,2.98,8,-13.0,9.3,Apr–Jun,5,-0.47,0.51,0,0,29.0
+rodn-kadena-air-base-and-marine-corps-air-station-futenma,"Kadena Air Base, Okinawa, Japan",26.5,128.0,Japan and Korea,ssp585,5.09,6,-14.7,8.8,Feb–Apr,0,-1.91,-0.04,0,0,24.5
+rodn-kadena-air-base-and-marine-corps-air-station-futenma,"Kadena Air Base, Okinawa, Japan",26.5,128.0,Japan and Korea,ssp245,5.09,8,-14.7,10.3,Jan–Mar,1,-1.31,0.04,0,0,24.5
+rodn-kadena-air-base-and-marine-corps-air-station-futenma,"Kadena Air Base, Okinawa, Japan",26.5,128.0,Japan and Korea,hist,5.09,6,-17.9,7.0,Feb–Apr,4,-1.57,0.32,0,0,24.5
+lemo-moron-air-base,"Morón Air Base and Naval Station Rota, Spain",37.0,-5.5,Europe,ssp585,1.49,0,-55.5,-12.8,Oct–Dec,0,-1.55,-0.25,0,0,-23.9
+lemo-moron-air-base,"Morón Air Base and Naval Station Rota, Spain",37.0,-5.5,Europe,ssp245,1.49,0,-34.3,-3.6,Oct–Dec,0,-0.98,-0.04,0,0,-23.9
+lemo-moron-air-base,"Morón Air Base and Naval Station Rota, Spain",37.0,-5.5,Europe,hist,1.49,1,-13.7,7.8,Aug–Oct,1,-0.31,0.13,0,0,-23.9
+fjdg-naval-support-facility-diego-garcia,Naval Support Facility Diego Garcia,-7.5,72.5,"Southeast Asia, Australia and Indian Ocean",ssp585,6.85,7,-17.4,20.4,Sep–Nov,2,-3.32,1.45,0,1,22.9
+fjdg-naval-support-facility-diego-garcia,Naval Support Facility Diego Garcia,-7.5,72.5,"Southeast Asia, Australia and Indian Ocean",ssp245,6.85,10,-18.0,16.1,Mar–May,15,-0.55,2.83,0,1,22.9
+fjdg-naval-support-facility-diego-garcia,Naval Support Facility Diego Garcia,-7.5,72.5,"Southeast Asia, Australia and Indian Ocean",hist,6.85,12,-6.2,20.4,Apr–Jun,14,-0.30,1.51,0,0,22.9
